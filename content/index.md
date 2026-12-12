@@ -13,6 +13,7 @@ description: 原典をひらく。認識をたどる。インド仏教の論理�
     <nav class="home-nav" aria-label="メインナビゲーション">
       <a href="#catalog" data-no-popover="true">資料庫</a>
       <a href="#tools" data-no-popover="true">研究ツール</a>
+      <a href="./pasakakevali/index.html" data-router-ignore data-no-popover="true">Pāśakakevalī 占卜</a>
       <a href="#about" data-no-popover="true">このサイトについて</a>
     </nav>
   </header>
@@ -74,7 +75,7 @@ description: 原典をひらく。認識をたどる。インド仏教の論理�
       <div class="home-shell">
         <div class="home-tools-heading" data-reveal>
           <div><p class="home-kicker">TOOLS FOR INQUIRY</p><h2 id="tools">研究のそばに、<br>使える道具を。</h2></div>
-          <p>テキストを読み、概念を整理する。<br>日々の研究を支える二つのツール。</p>
+          <p>テキストを読み、概念を整理し、古写本に親しむ。<br>日々の研究を支える三つのツール。</p>
         </div>
         <div class="home-tool-grid">
           <div data-reveal class="home-tool-card home-reader-card">
@@ -104,6 +105,20 @@ description: 原典をひらく。認識をたどる。インド仏教の論理�
               <h3>蔵文逐詞音訳ツール</h3>
               <p>チベット語（Unicode / Wylie）を入力すると、原文と音訳を語ごとに並べて表示します。結果をノートや原稿へコピーできます。</p>
               <a class="home-text-link" href="./tibetan-phonetics/index.html" data-router-ignore data-no-popover="true">音訳ツールを開く</a>
+            </div>
+          </div>
+          <div data-reveal class="home-tool-card home-pasakakevali-card">
+            <div class="home-tool-visual home-pasakakevali-visual">
+              <div class="home-pasakakevali-preview">
+                <p class="home-preview-label">《バウアー写本》四面長条骰</p>
+                <div class="home-preview-dice" lang="sa-Latn"><span>4 · 2 · 1</span><span>Part IV (64) / Part V (20)</span></div>
+              </div>
+            </div>
+            <div class="home-tool-content">
+              <p class="home-tool-category">古代インド写本・占卜</p>
+              <h3 lang="sa-Latn">Pāśakakevalī 占卜</h3>
+              <p>《バウアー写本》（Bower Manuscript Parts IV &amp; V）に基づく古インド四面骰占卜ツール。サンスクリット原典（IAST）と占断を参照できます。</p>
+              <a class="home-text-link" href="./pasakakevali/index.html" data-router-ignore data-no-popover="true">占卜ツールを開く</a>
             </div>
           </div>
         </div>

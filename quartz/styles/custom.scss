@@ -539,7 +539,7 @@ body:has(.pramana-home) {
 
   & .home-tool-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.8rem;
   }
 
@@ -572,11 +572,36 @@ body:has(.pramana-home) {
     color: #6e593e;
   }
 
+  & .home-pasakakevali-visual {
+    background: #f3e9e4;
+    color: #7c382a;
+  }
+
   & .home-reader-preview,
-  & .home-tibetan-preview {
+  & .home-tibetan-preview,
+  & .home-pasakakevali-preview {
     width: 100%;
     min-width: 0;
     padding: 1.3rem 2.2rem;
+  }
+
+  & .home-preview-dice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+
+    & > span:first-child {
+      font-family: var(--home-serif);
+      font-size: 1.8rem;
+      letter-spacing: 0.14em;
+    }
+
+    & > span:last-child {
+      font-size: 0.8125rem;
+      opacity: 0.85;
+    }
   }
 
   & .home-preview-label {
@@ -1038,7 +1063,8 @@ body:has(.pramana-home) {
     }
 
     & .home-reader-preview,
-    & .home-tibetan-preview {
+    & .home-tibetan-preview,
+    & .home-pasakakevali-preview {
       padding-inline: 1.7rem;
     }
 
