@@ -10,20 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Noto+Serif+SC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f2ece0;
-    --bg-pattern: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(164, 122, 54, 0.09), transparent 70%),
-                  linear-gradient(180deg, rgba(255, 252, 245, 0.45) 0%, transparent 240px);
-    --surface: #fcf9f2;
-    --surface-2: #ebe2d0;
-    --ink: #1e1915;
-    --ink-muted: #52473c;
-    --border: rgba(108, 86, 56, 0.20);
-    --border-strong: rgba(108, 86, 56, 0.36);
-    --accent: #822416;
-    --accent-hover: #691b10;
-    --accent-soft: rgba(130, 36, 22, 0.08);
-    --gold: #785012;
-    --gold-soft: rgba(120, 80, 18, 0.09);
+    --bg: #f7f3e8;
+    --bg-pattern: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 106, 48, 0.09), transparent 70%),
+                  linear-gradient(180deg, rgba(255, 253, 247, 0.55) 0%, transparent 240px);
+    --surface: #fffdf7;
+    --surface-2: #f0eadc;
+    --ink: #203e72;
+    --ink-muted: #59667b;
+    --border: #ddd3bd;
+    --border-strong: #c8bea6;
+    --accent: #193d75;
+    --accent-hover: #102f6b;
+    --on-accent: #fffdf7;
+    --accent-soft: rgba(25, 61, 117, 0.08);
+    --gold: #8b6a30;
+    --gold-soft: rgba(139, 106, 48, 0.10);
     --good: #1b5438;
     --good-bg: rgba(27, 84, 56, 0.11);
     --warn: #734609;
@@ -37,8 +38,8 @@
     --wood-side: #b2864d;
     --wood-border: #5c3b1b;
     --pip: #2b1808;
-    --shadow: 0 14px 38px rgba(34, 24, 12, 0.07), 0 2px 6px rgba(34, 24, 12, 0.04);
-    --shadow-sm: 0 2px 8px rgba(34, 24, 12, 0.05);
+    --shadow: 0 14px 38px rgba(16, 47, 107, 0.07), 0 2px 6px rgba(16, 47, 107, 0.04);
+    --shadow-sm: 0 2px 8px rgba(16, 47, 107, 0.05);
     --radius: 8px;
     --serif: "Shippori Mincho", "Noto Serif SC", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
     --serif-latn: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
@@ -47,19 +48,20 @@
   }
 
   [data-theme="dark"] {
-    --bg: #13110f;
-    --bg-pattern: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(214, 166, 86, 0.08), transparent 70%);
-    --surface: #1b1815;
-    --surface-2: #24201b;
-    --ink: #ece3d4;
-    --ink-muted: #a69a8b;
-    --border: rgba(214, 194, 165, 0.15);
-    --border-strong: rgba(214, 194, 165, 0.30);
-    --accent: #d66853;
-    --accent-hover: #e57a65;
-    --accent-soft: rgba(214, 104, 83, 0.14);
-    --gold: #d6a656;
-    --gold-soft: rgba(214, 166, 86, 0.12);
+    --bg: #101d35;
+    --bg-pattern: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(223, 195, 132, 0.08), transparent 70%);
+    --surface: #172744;
+    --surface-2: #14213b;
+    --ink: #e5e6e9;
+    --ink-muted: #b2bdd1;
+    --border: #3b4a66;
+    --border-strong: #516487;
+    --accent: #dfc384;
+    --accent-hover: #ecd49d;
+    --on-accent: #101d35;
+    --accent-soft: rgba(223, 195, 132, 0.14);
+    --gold: #dfc384;
+    --gold-soft: rgba(223, 195, 132, 0.12);
     --good: #6ec494;
     --good-bg: rgba(110, 196, 148, 0.14);
     --warn: #e0af5a;
@@ -73,7 +75,7 @@
     --wood-side: #8a6636;
     --wood-border: #3a2713;
     --pip: #1e1004;
-    --shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
   }
 
@@ -419,9 +421,9 @@
     flex-wrap: wrap;
   }
   .btn-primary {
-    background: linear-gradient(180deg, #942b1a 0%, #741e10 100%);
-    color: #fffaf0;
-    border: 1px solid #6b1b0e;
+    background: linear-gradient(180deg, #214a8a 0%, #14356b 100%);
+    color: var(--on-accent);
+    border: 1px solid #102b57;
     padding: 11px 24px;
     border-radius: 6px;
     font-family: var(--serif);
@@ -430,12 +432,12 @@
     letter-spacing: 0.04em;
     cursor: pointer;
     transition: transform 0.12s, filter 0.15s, box-shadow 0.15s;
-    box-shadow: 0 4px 14px rgba(130, 36, 22, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    box-shadow: 0 4px 14px rgba(25, 61, 117, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
   [data-theme="dark"] .btn-primary {
-    background: linear-gradient(180deg, #de705a 0%, #c1543f 100%);
-    border-color: #b44b37;
-    color: #fff;
+    background: linear-gradient(180deg, #ebd299 0%, #cfb06d 100%);
+    border-color: #b89854;
+    color: #101d35;
   }
   .btn-primary:hover {
     filter: brightness(1.06);
@@ -503,8 +505,8 @@
   .pick-btn.selected {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(140, 45, 25, 0.25);
+    color: var(--on-accent);
+    box-shadow: 0 2px 8px rgba(25, 61, 117, 0.25);
   }
 
   /* Result Card - Folio sheet with vermilion top accent */

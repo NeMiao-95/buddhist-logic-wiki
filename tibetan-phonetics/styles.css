@@ -1,18 +1,19 @@
 :root {
   color-scheme: light dark;
-  --bg: #faf8f8;
-  --surface: #ffffff;
-  --surface-alt: #f2f5f7;
-  --ink: #282b2d;
-  --muted: #5c656c;
-  --accent: #284b63;
-  --accent-hover: #1d394c;
-  --accent-soft: rgba(40, 75, 99, 0.08);
-  --line: #d9dfdf;
-  --warn-bg: #fff9db;
-  --warn-border: #e6c65a;
-  --warn-ink: #614700;
-  --focus: #426d86;
+  --bg: #f7f3e8;
+  --surface: #fffdf7;
+  --surface-alt: #f0eadc;
+  --ink: #203e72;
+  --muted: #59667b;
+  --accent: #193d75;
+  --accent-hover: #102f6b;
+  --on-accent: #fffdf7;
+  --accent-soft: rgba(25, 61, 117, 0.08);
+  --line: #ddd3bd;
+  --warn-bg: #f6efe0;
+  --warn-border: #c5a86c;
+  --warn-ink: #6a4d16;
+  --focus: #8b6a30;
   --tib-font: "Jomolhari", "Noto Serif Tibetan", "BabelStone Tibetan", "Kailasa", "Microsoft Himalaya", serif;
   font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 16px;
@@ -21,19 +22,20 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161618;
-    --surface: #1f2024;
-    --surface-alt: #27292f;
-    --ink: #ebebec;
-    --muted: #a6adb4;
-    --accent: #7b97aa;
-    --accent-hover: #9ab3c4;
-    --accent-soft: rgba(123, 151, 170, 0.14);
-    --line: #34373d;
-    --warn-bg: #2f2814;
-    --warn-border: #8a6d1b;
-    --warn-ink: #f2d479;
-    --focus: #8eb3c9;
+    --bg: #101d35;
+    --surface: #172744;
+    --surface-alt: #14213b;
+    --ink: #e5e6e9;
+    --muted: #b2bdd1;
+    --accent: #dfc384;
+    --accent-hover: #ecd49d;
+    --on-accent: #101d35;
+    --accent-soft: rgba(223, 195, 132, 0.14);
+    --line: #3b4a66;
+    --warn-bg: #26221a;
+    --warn-border: #8b6a30;
+    --warn-ink: #ebd39a;
+    --focus: #dfc384;
   }
 }
 
@@ -194,7 +196,7 @@ label {
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   border: 1px solid var(--accent);
   border-radius: 7px;
   padding: 0.62rem 1.25rem;
@@ -231,7 +233,7 @@ label {
 
 .toggle-btn.active {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
