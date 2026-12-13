@@ -3,45 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pāśakakevalī｜《バウアー写本》古代インド四面骰占卜 — Buddhist Logic Wiki</title>
-<meta name="description" content="5–6世紀クチャ出土《バウアー写本》（Bower Manuscript Parts IV &amp; V）Hoernle 1897校訂本・GRETILサンスクリット電子本に基づく古代インド四面長条骰占卜ツール。">
+<title>Pāśakakevalī｜《鲍尔写本》古印度四面骰占卜 — Buddhist Logic Wiki</title>
+<meta name="description" content="基于公元5–6世纪《鲍尔写本》（Bower Manuscript Parts IV &amp; V）Hoernle 1897校勘本与GRETIL梵文电子本制作的古印度四面长条骰占卜交互工具。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Noto+Serif+SC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f0e4;
-    --surface: #fcf8ef;
-    --surface-2: #efe6d5;
-    --ink: #1e1a15;
-    --ink-muted: #544a3f;
-    --border: rgba(112, 89, 58, 0.22);
-    --border-strong: rgba(112, 89, 58, 0.38);
-
-    /* Lapis & Gold Stage Palette */
-    --lapis-deep: #07152e;
-    --lapis-mid: #0e2854;
-    --lapis-light: #183d78;
-    --gold: #d9b672;
-    --gold-bright: #f5da9d;
-    --gold-ink: #764f10;
-    --gold-soft: rgba(118, 79, 16, 0.09);
-
-    /* Pothi & Vermilion Accent */
-    --accent: #8c2d19;
-    --accent-hover: #702111;
-    --accent-soft: rgba(140, 45, 25, 0.08);
-    --good: #1a5437;
-    --good-bg: rgba(26, 84, 55, 0.11);
+    --bg: #f2ece0;
+    --bg-pattern: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(164, 122, 54, 0.09), transparent 70%),
+                  linear-gradient(180deg, rgba(255, 252, 245, 0.45) 0%, transparent 240px);
+    --surface: #fcf9f2;
+    --surface-2: #ebe2d0;
+    --ink: #1e1915;
+    --ink-muted: #52473c;
+    --border: rgba(108, 86, 56, 0.20);
+    --border-strong: rgba(108, 86, 56, 0.36);
+    --accent: #822416;
+    --accent-hover: #691b10;
+    --accent-soft: rgba(130, 36, 22, 0.08);
+    --gold: #785012;
+    --gold-soft: rgba(120, 80, 18, 0.09);
+    --good: #1b5438;
+    --good-bg: rgba(27, 84, 56, 0.11);
     --warn: #734609;
     --warn-bg: rgba(115, 70, 9, 0.11);
     --bad: #8a2222;
     --bad-bg: rgba(138, 34, 34, 0.11);
-    --lacuna: #4e5563;
-    --lacuna-bg: rgba(78, 85, 99, 0.11);
-
-    --shadow: 0 16px 40px rgba(15, 24, 42, 0.08), 0 2px 6px rgba(15, 24, 42, 0.04);
-    --shadow-sm: 0 2px 10px rgba(15, 24, 42, 0.05);
+    --lacuna: #4f5563;
+    --lacuna-bg: rgba(79, 85, 99, 0.11);
+    --wood-top: #eed7ae;
+    --wood-top-hi: #f8e8c8;
+    --wood-side: #b2864d;
+    --wood-border: #5c3b1b;
+    --pip: #2b1808;
+    --shadow: 0 14px 38px rgba(34, 24, 12, 0.07), 0 2px 6px rgba(34, 24, 12, 0.04);
+    --shadow-sm: 0 2px 8px rgba(34, 24, 12, 0.05);
+    --radius: 8px;
     --serif: "Shippori Mincho", "Noto Serif SC", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
     --serif-latn: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans SC", "Segoe UI", sans-serif;
@@ -49,492 +47,512 @@
   }
 
   [data-theme="dark"] {
-    --bg: #111318;
-    --surface: #191c23;
-    --surface-2: #222630;
-    --ink: #ece4d5;
-    --ink-muted: #aba092;
-    --border: rgba(217, 182, 114, 0.18);
-    --border-strong: rgba(217, 182, 114, 0.34);
-    --gold-ink: #e0b462;
-    --gold-soft: rgba(224, 180, 98, 0.12);
-    --accent: #d96b54;
-    --accent-hover: #e67d67;
-    --accent-soft: rgba(217, 107, 84, 0.14);
+    --bg: #13110f;
+    --bg-pattern: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(214, 166, 86, 0.08), transparent 70%);
+    --surface: #1b1815;
+    --surface-2: #24201b;
+    --ink: #ece3d4;
+    --ink-muted: #a69a8b;
+    --border: rgba(214, 194, 165, 0.15);
+    --border-strong: rgba(214, 194, 165, 0.30);
+    --accent: #d66853;
+    --accent-hover: #e57a65;
+    --accent-soft: rgba(214, 104, 83, 0.14);
+    --gold: #d6a656;
+    --gold-soft: rgba(214, 166, 86, 0.12);
     --good: #6ec494;
     --good-bg: rgba(110, 196, 148, 0.14);
-    --warn: #e3b25d;
-    --warn-bg: rgba(227, 178, 93, 0.14);
+    --warn: #e0af5a;
+    --warn-bg: rgba(224, 175, 90, 0.14);
     --bad: #e37b7b;
     --bad-bg: rgba(227, 123, 123, 0.14);
     --lacuna: #a8b0c0;
     --lacuna-bg: rgba(168, 176, 192, 0.14);
-    --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --wood-top: #cca770;
+    --wood-top-hi: #dfbe8c;
+    --wood-side: #8a6636;
+    --wood-border: #3a2713;
+    --pip: #1e1004;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--bg-pattern);
     color: var(--ink);
-    font-family: var(--serif);
+    font-family: var(--sans);
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
-  button, input, select { font-family: inherit; }
 
-  /* Single-row sticky topbar */
+  /* Compact single-row topbar */
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 30;
+    z-index: 20;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    background: rgba(7, 21, 46, 0.88);
-    border-bottom: 1px solid rgba(217, 182, 114, 0.24);
-    color: #f3ead8;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1140px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 10px 24px;
+    padding: 10px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
   .back-link {
-    color: rgba(243, 234, 216, 0.84);
+    color: var(--ink-muted);
     text-decoration: none;
-    font-family: var(--sans);
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    padding: 4px 0;
     white-space: nowrap;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     transition: color 0.15s;
   }
-  .back-link:hover { color: var(--gold-bright); }
+  .back-link:hover { color: var(--accent); }
   .topbar-actions {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
   }
-  .btn-top {
+
+  .btn-ghost {
     background: transparent;
-    border: 1px solid rgba(217, 182, 114, 0.42);
-    color: #f3ead8;
-    padding: 5px 13px;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    padding: 6px 13px;
     border-radius: 999px;
-    font-family: var(--sans);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.15s;
-  }
-  .btn-top:hover {
-    border-color: var(--gold-bright);
-    color: var(--gold-bright);
-    background: rgba(217, 182, 114, 0.12);
+    font-family: inherit;
   }
   @media (max-width: 520px) {
     .topbar-inner { padding: 9px 14px; gap: 8px; }
     .back-link { font-size: 0.78rem; }
-    .btn-top { padding: 4px 10px; font-size: 0.76rem; }
+    .btn-ghost { padding: 5px 10px; font-size: 0.78rem; }
   }
-
-  /* Focus ring */
-  :is(a, button, input, select, summary):focus-visible {
-    outline: 2px solid var(--gold);
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .btn-ghost:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible,
+  .tab-btn:focus-visible,
+  .pick-btn:focus-visible,
+  .oracle-tile:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
-  /* =====================================================
-     HERO CASTING STAGE (Lapis Lazuli & Gold)
-     ===================================================== */
-  .casting-stage {
-    position: relative;
-    isolation: isolate;
-    color: #fbf5e6;
-    background:
-      radial-gradient(ellipse 75% 85% at 72% 48%, rgba(36, 87, 166, 0.48), transparent 70%),
-      radial-gradient(ellipse 55% 60% at 15% 20%, rgba(217, 182, 114, 0.08), transparent 65%),
-      linear-gradient(118deg, var(--lapis-deep) 0%, var(--lapis-mid) 54%, var(--lapis-light) 100%);
-    border-bottom: 2px solid rgba(217, 182, 114, 0.52);
-    overflow: hidden;
-  }
-  .stage-bg-pattern {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.16;
-    background-image: radial-gradient(rgba(245, 218, 157, 0.35) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(ellipse at 70% 50%, black 20%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at 70% 50%, black 20%, transparent 80%);
-    pointer-events: none;
-  }
-  .stage-shell {
-    width: min(92%, 1140px);
+  .container {
+    max-width: 960px;
     margin: 0 auto;
-    padding: clamp(32px, 4.5vw, 60px) 0 clamp(38px, 5vw, 64px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 28px 48px;
-    align-items: center;
-  }
-  @media (max-width: 880px) {
-    .stage-shell {
-      grid-template-columns: 1fr;
-      text-align: center;
-      gap: 30px;
-      padding: 28px 0 36px;
-    }
+    padding: 24px 20px 64px;
   }
 
-  .stage-eyebrow {
+  /* Compact editorial header */
+  header.hero {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    color: var(--gold);
-    font-family: var(--sans);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    gap: 8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-  .stage-eyebrow::after {
-    content: "";
-    width: 48px;
-    height: 1px;
-    background: linear-gradient(90deg, var(--gold), transparent);
-  }
-  @media (max-width: 880px) {
-    .stage-eyebrow { justify-content: center; }
-    .stage-eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: linear-gradient(270deg, var(--gold), transparent);
-    }
-    .stage-eyebrow::after { width: 28px; }
-  }
-
-  h1.stage-title {
-    margin: 12px 0 0;
-    font-family: var(--serif);
-    font-size: clamp(1.95rem, 3.1vw, 2.75rem);
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    line-height: 1.24;
-    color: #fff6e2;
-  }
-  .stage-iast {
-    margin: 6px 0 0;
-    font-family: var(--serif-latn);
-    font-style: italic;
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-    color: var(--gold-bright);
-    letter-spacing: 0.03em;
-    line-height: 1.3;
-  }
-  .stage-lead {
-    margin: 18px 0 0;
-    max-width: 32em;
-    font-size: clamp(0.95rem, 1.2vw, 1.06rem);
-    color: rgba(247, 240, 224, 0.86);
-    line-height: 1.85;
-  }
-  @media (max-width: 880px) {
-    .stage-lead { margin-inline: auto; }
-  }
-
-  .stage-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 26px;
-  }
-  @media (max-width: 880px) {
-    .stage-actions { justify-content: center; }
-  }
-  .btn-gold {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 10px 26px;
-    border: 1px solid #f4d692;
-    background: linear-gradient(110deg, #dfb972 0%, #fce1a2 52%, #dfb972 100%);
-    color: #0b2249;
-    font-family: var(--serif);
-    font-size: 1rem;
+    color: var(--gold);
     font-weight: 700;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(4, 13, 31, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+    margin-bottom: 6px;
   }
-  .btn-gold:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 26px rgba(4, 13, 31, 0.55), 0 0 20px rgba(245, 218, 157, 0.28);
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
   }
-  .btn-gold:active { transform: translateY(0) scale(0.985); }
-
-  .btn-lapis {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 10px 22px;
-    border: 1px solid rgba(217, 182, 114, 0.65);
-    background: rgba(10, 31, 68, 0.55);
-    color: #f8ecd2;
+  h1 {
     font-family: var(--serif);
-    font-size: 0.96rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    transition: all 0.15s;
+    font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+    margin: 0 0 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.32;
   }
-  .btn-lapis:hover {
-    border-color: var(--gold-bright);
-    background: rgba(20, 52, 108, 0.75);
-    color: var(--gold-bright);
+  .subtitle {
+    font-family: var(--serif);
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    max-width: 660px;
+    margin: 0 auto;
+    line-height: 1.75;
   }
 
-  .stage-sub-actions {
-    display: flex;
+  /* Segmented Tab Bar */
+  .tabs {
+    display: inline-flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 auto 22px;
+    padding: 4px;
+    background: var(--surface-2);
+    border-radius: 14px;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 18px;
-    margin-top: 18px;
-  }
-  @media (max-width: 880px) {
-    .stage-sub-actions { justify-content: center; }
-  }
-  .link-tool {
-    background: none;
-    border: none;
-    padding: 4px 0;
-    color: rgba(243, 232, 206, 0.78);
-    font-family: var(--sans);
-    font-size: 0.84rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .link-tool:hover {
-    color: var(--gold-bright);
-    border-bottom-color: rgba(245, 218, 157, 0.5);
-  }
-
-  .question-badge {
-    margin-top: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px;
-    background: rgba(217, 182, 114, 0.12);
-    border-left: 2px solid var(--gold);
-    font-family: var(--sans);
-    font-size: 0.82rem;
-    color: #f3e6ca;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
     max-width: 100%;
   }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    .tabs { display: flex; left: 0; transform: none; width: 100%; }
+    .tab-btn { flex: 1 1 auto; padding: 8px 10px; font-size: 0.82rem; text-align: center; }
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-btn:hover:not(.active) {
+    color: var(--ink);
+  }
 
-  /* Mandala Disc + 3D Canvas Dice */
-  .disc-column {
+  /* Main Workspace Folio Panel */
+  .panel {
+    background: var(--surface);
+    border: none;
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  @media (max-width: 640px) {
+    .panel { padding: 18px 16px; }
+  }
+
+  .hidden { display: none !important; }
+
+  /* Invocation accordion - space & subtle surface instead of nested heavy border */
+  details.invocation {
+    background: var(--surface-2);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+  details.invocation summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--gold);
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  details.invocation summary::-webkit-details-marker { display: none; }
+  details.invocation summary::before {
+    content: "▸";
+    font-size: 0.8rem;
+    transition: transform 0.18s;
+  }
+  details.invocation[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .mantra-text {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  .mantra-zh {
+    margin-top: 6px;
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .question-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .question-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 15px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px; /* Prevents iOS zoom on focus */
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .question-input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+  .question-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  /* Dice Stage - borderless slots separated by space & soft tint */
+  .dice-stage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 24px;
+    padding: 18px 14px;
+    background: var(--surface-2);
+    border-radius: 12px;
+  }
+  @media (max-width: 680px) {
+    .dice-stage { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  }
+  .die-slot {
+    padding: 10px 8px;
+    text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-  }
-  .disc-wrap {
+    gap: 8px;
     position: relative;
-    width: min(88vw, 410px);
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
   }
-  .disc-halo {
-    position: absolute;
-    inset: -7%;
-    width: 114%;
-    height: 114%;
-    pointer-events: none;
-    opacity: 0.52;
-    animation: slowOrbit 90s linear infinite;
+  @media (min-width: 681px) {
+    .die-slot:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 16%;
+      bottom: 16%;
+      width: 1px;
+      background: var(--border);
+    }
   }
-  .disc-wrap.rolling .disc-halo {
-    animation-duration: 6s;
-    opacity: 0.85;
+  .die-label {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
   }
-  @keyframes slowOrbit {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-  .disc-plate {
-    position: relative;
+  .die-svg-wrap {
     width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 2px solid rgba(226, 190, 118, 0.72);
-    background: radial-gradient(circle at 42% 38%, #1e4b8a 0%, #0e2d5e 45%, #061836 80%, #041024 100%);
-    box-shadow:
-      0 20px 50px rgba(2, 10, 26, 0.65),
-      0 0 0 6px rgba(217, 182, 114, 0.14),
-      inset 0 0 38px rgba(3, 12, 30, 0.75);
-    cursor: pointer;
-    padding: 0;
-    overflow: hidden;
-    transition: box-shadow 0.25s, transform 0.2s;
+    max-width: 210px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .disc-plate:hover {
-    box-shadow:
-      0 22px 54px rgba(2, 10, 26, 0.7),
-      0 0 0 6px rgba(245, 218, 157, 0.24),
-      0 0 36px rgba(245, 218, 157, 0.2),
-      inset 0 0 38px rgba(3, 12, 30, 0.75);
+  .die-svg-wrap.rolling svg {
+    animation: wobble 0.13s infinite alternate ease-in-out;
   }
-  #diceCanvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
+  .die-svg-wrap.landed {
+    animation: popLand 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .sound-btn {
-    position: absolute;
-    right: 4%;
-    bottom: 4%;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(217, 182, 114, 0.55);
-    background: rgba(7, 21, 46, 0.85);
-    color: var(--gold-bright);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: all 0.15s;
-    z-index: 3;
+  @keyframes wobble {
+    from { transform: translateY(-4px) rotate(-3deg) scale(1.03); }
+    to   { transform: translateY(3px) rotate(3deg) scale(0.97); }
   }
-  .sound-btn:hover {
-    border-color: var(--gold-bright);
-    background: rgba(16, 44, 92, 0.95);
+  @keyframes popLand {
+    0%   { transform: scale(0.92); }
+    60%  { transform: scale(1.04); }
+    100% { transform: scale(1); }
   }
-  .sound-btn[aria-pressed="false"] .ico-sound-on,
-  .sound-btn[aria-pressed="true"] .ico-sound-off {
-    display: none;
-  }
-  .disc-readout {
+  .die-num {
     font-family: var(--mono);
     font-size: 0.92rem;
-    letter-spacing: 0.22em;
-    color: var(--gold-bright);
-    min-height: 1.5em;
-    opacity: 0.92;
+    font-weight: 700;
+    color: var(--accent);
+    min-height: 1.3em;
   }
 
-  /* =====================================================
-     POTHI FOLIO RESULT SHEET
-     ===================================================== */
-  .main-content {
-    width: min(92%, 1140px);
-    margin: 0 auto;
-    padding: 36px 0 68px;
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
   }
-  .hidden { display: none !important; }
+  .btn-primary {
+    background: linear-gradient(180deg, #942b1a 0%, #741e10 100%);
+    color: #fffaf0;
+    border: 1px solid #6b1b0e;
+    padding: 11px 24px;
+    border-radius: 6px;
+    font-family: var(--serif);
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.12s, filter 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(130, 36, 22, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  [data-theme="dark"] .btn-primary {
+    background: linear-gradient(180deg, #de705a 0%, #c1543f 100%);
+    border-color: #b44b37;
+    color: #fff;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0) scale(0.985); }
 
-  .pothi-folio {
-    position: relative;
+  .btn-secondary {
     background: var(--surface);
-    border-top: 3px solid var(--accent);
-    border-bottom: 3px solid var(--accent);
-    padding: 30px 44px;
-    box-shadow: var(--shadow);
-    margin-bottom: 44px;
-    animation: folioReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-family: var(--serif);
+    font-size: 0.93rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.15s;
   }
-  @media (max-width: 720px) {
-    .pothi-folio { padding: 22px 18px; }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
-  @keyframes folioReveal {
-    from { opacity: 0; transform: translateY(12px); }
+
+  /* Manual picker */
+  .manual-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 640px) {
+    .manual-grid { grid-template-columns: 1fr; }
+  }
+  .picker-col {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .picker-btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pick-btn {
+    padding: 10px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .pick-btn:hover:not(.selected) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .pick-btn.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(140, 45, 25, 0.25);
+  }
+
+  /* Result Card - Folio sheet with vermilion top accent */
+  .result-card {
+    border-top: 4px solid var(--accent);
+    animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  /* Traditional Pothi string-binding holes */
-  .pothi-hole {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(140, 45, 25, 0.45);
-    background: var(--bg);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
-    pointer-events: none;
-  }
-  .pothi-hole.left { left: 14px; }
-  .pothi-hole.right { right: 14px; }
-  @media (max-width: 720px) {
-    .pothi-hole { display: none; }
-  }
-
-  .folio-head {
+  .result-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px 20px;
+    gap: 12px;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
-  .folio-id-group {
+  .result-code-wrap {
     display: flex;
     align-items: baseline;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 10px 16px;
   }
-  .folio-code {
+  .result-code {
     font-family: var(--mono);
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    font-weight: 700;
+    font-size: 1.9rem;
+    font-weight: 800;
     color: var(--accent);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.03em;
   }
-  .folio-aya {
+  .result-aya {
     font-family: var(--serif-latn);
-    font-style: italic;
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     font-weight: 600;
+    font-style: italic;
     color: var(--ink);
   }
-  .seal-badge {
+  .badge {
     display: inline-block;
-    padding: 3px 12px;
+    padding: 3px 11px;
     border-radius: 4px;
-    font-family: var(--sans);
     font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
   .badge-good { background: var(--good-bg); color: var(--good); }
   .badge-warn { background: var(--warn-bg); color: var(--warn); }
@@ -542,448 +560,217 @@
   .badge-lacuna { background: var(--lacuna-bg); color: var(--lacuna); }
 
   .folio-meta {
-    font-family: var(--mono);
     font-size: 0.82rem;
     color: var(--ink-muted);
+    font-family: var(--mono);
   }
-
-  .folio-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 24px 36px;
+  .field-block {
+    margin-bottom: 18px;
   }
-  @media (max-width: 820px) {
-    .folio-body { grid-template-columns: 1fr; gap: 20px; }
-  }
-
-  .field-label {
-    font-family: var(--sans);
-    font-size: 0.74rem;
+  .field-title {
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--ink-muted);
     margin-bottom: 6px;
   }
-  .trans-text {
-    font-size: 1.12rem;
-    line-height: 1.9;
-    color: var(--ink);
-    font-weight: 500;
+  .iast-box {
+    font-family: var(--serif-latn);
+    font-size: 1.15rem;
+    background: var(--surface-2);
+    border-left: 3px solid var(--gold);
+    padding: 13px 18px;
+    border-radius: 0 6px 6px 0;
+    word-break: break-word;
+    line-height: 1.72;
   }
-  .en-text {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--border);
+  .zh-box {
+    font-family: var(--serif);
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.85;
+  }
+  .en-box {
     font-family: var(--serif-latn);
     font-size: 1.05rem;
     color: var(--ink-muted);
-    line-height: 1.65;
+    line-height: 1.7;
   }
-  .iast-quote {
-    font-family: var(--serif-latn);
-    font-size: 1.14rem;
-    line-height: 1.75;
-    padding: 14px 18px;
-    background: var(--surface-2);
-    border-left: 3px solid var(--gold-ink);
-    color: var(--ink);
-    word-break: break-word;
-  }
-  .part5-block {
-    margin-top: 18px;
-    padding: 14px 18px;
+
+  .part5-box {
+    margin-top: 22px;
+    padding: 16px 18px;
     background: var(--gold-soft);
-    border-left: 3px solid var(--gold-ink);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
   }
-  .part5-head {
+  .part5-title {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 0.92rem;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
     flex-wrap: wrap;
-    font-family: var(--sans);
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--gold-ink);
-    margin-bottom: 6px;
+    gap: 8px;
   }
-  .abhi-line {
-    margin-top: 8px;
+  .abhi-tag {
+    margin-top: 10px;
+    font-size: 0.9rem;
     padding-top: 8px;
-    border-top: 1px dashed rgba(118, 79, 16, 0.3);
-    font-size: 0.92rem;
+    border-top: 1px dashed color-mix(in srgb, var(--gold) 35%, transparent);
   }
   .iast-inline {
-    font-family: var(--serif-latn);
+    font-family: var(--serif);
     font-style: italic;
     background: color-mix(in srgb, var(--ink) 7%, transparent);
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: 4px;
   }
 
-  .folio-actions {
+  .result-actions {
     display: flex;
-    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 22px;
+    flex-wrap: wrap;
+    margin-top: 20px;
     padding-top: 16px;
     border-top: 1px solid var(--border);
   }
-  .btn-folio {
-    background: transparent;
-    border: 1px solid var(--border-strong);
-    color: var(--ink);
-    padding: 8px 16px;
-    font-family: var(--sans);
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .btn-folio:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .btn-folio.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .btn-folio.primary:hover {
-    background: var(--accent-hover);
-  }
 
-  /* =====================================================
-     BORDERLESS 64-ORACLE ATLAS (Ruled Catalogue)
-     ===================================================== */
-  .atlas-header {
+  /* Matrix / Browser */
+  .filter-bar {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+    gap: 10px;
     flex-wrap: wrap;
-    gap: 18px 28px;
     margin-bottom: 18px;
   }
-  .atlas-header h2 {
-    margin: 0;
-    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-    font-weight: 500;
+  .filter-select {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
     color: var(--ink);
-  }
-  .atlas-header p {
-    margin: 6px 0 0;
-    font-family: var(--sans);
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-    max-width: 44em;
-  }
-  .atlas-search-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 4px;
-    min-width: min(100%, 300px);
-    transition: border-color 0.15s;
-  }
-  .atlas-search-wrap:focus-within {
-    border-bottom-color: var(--accent);
-  }
-  .atlas-search {
-    border: none;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--sans);
     font-size: 16px;
-    width: 100%;
-    outline: none;
-    padding: 4px 0;
+    font-family: inherit;
   }
-  .atlas-search::placeholder {
-    color: var(--ink-muted);
-    opacity: 0.85;
+  .oracle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
   }
-
-  .atlas-toolbar {
+  .oracle-tile {
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 13px 15px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+  }
+  .oracle-tile:hover {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+  .tile-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 10px;
-  }
-  .atlas-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-  }
-  .atlas-tab {
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 10px 6px;
-    margin-bottom: -1px;
-    font-family: var(--sans);
-    font-size: 0.86rem;
-    font-weight: 500;
-    color: var(--ink-muted);
-    cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .atlas-tab:hover { color: var(--ink); }
-  .atlas-tab[aria-pressed="true"] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    font-weight: 700;
-  }
-  .atlas-count {
-    font-family: var(--mono);
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-    padding-bottom: 6px;
-  }
-
-  .atlas-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-  @media (max-width: 1020px) { .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px)  { .atlas-grid { grid-template-columns: 1fr; } }
-
-  .leaf-row {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
+    margin-bottom: 5px;
     width: 100%;
-    background: none;
-    border: none;
-    border-bottom: 1px solid var(--border);
-    padding: 13px 6px;
-    text-align: left;
-    cursor: pointer;
-    color: inherit;
-    transition: background-color 0.15s;
   }
-  .leaf-row:hover {
-    background: var(--surface-2);
-  }
-  .leaf-row[aria-current="true"] {
-    background: var(--surface-2);
-    box-shadow: inset 0 -2px 0 var(--accent);
-  }
-  .leaf-code {
+  .tile-code {
     font-family: var(--mono);
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--gold-ink);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .leaf-main {
-    min-width: 0;
-    flex: 1;
-  }
-  .leaf-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px;
-  }
-  .leaf-aya {
-    font-family: var(--serif-latn);
-    font-style: italic;
+    font-weight: 800;
+    color: var(--accent);
     font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .leaf-p5 {
-    font-family: var(--sans);
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: var(--gold-ink);
-    background: var(--gold-soft);
-    padding: 1px 5px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-  .leaf-snippet {
-    font-family: var(--sans);
-    font-size: 0.78rem;
+  .tile-aya {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.85rem;
     color: var(--ink-muted);
+    margin-bottom: 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-top: 2px;
+  }
+  .tile-zh {
+    font-size: 0.84rem;
+    color: var(--ink);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .p5-dot {
+    display: inline-block;
+    font-size: 0.7rem;
+    color: var(--gold);
+    background: var(--gold-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    font-weight: 700;
   }
   .empty-state {
     grid-column: 1 / -1;
-    padding: 36px 12px;
     text-align: center;
+    padding: 36px 16px;
     color: var(--ink-muted);
-    font-family: var(--sans);
     font-size: 0.92rem;
   }
 
-  /* =====================================================
-     DIALOG MODALS (Manual / Question / Mantra / History)
-     ===================================================== */
-  dialog.pothi-dialog {
-    margin: auto;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    width: min(92vw, 520px);
-    max-height: 86dvh;
-    padding: 28px 28px 24px;
-    box-shadow: 0 24px 64px rgba(4, 12, 28, 0.45);
-    overscroll-behavior: contain;
-  }
-  dialog.pothi-dialog::backdrop {
-    background: rgba(5, 14, 34, 0.72);
-    backdrop-filter: blur(4px);
-  }
-  .dialog-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .dialog-head h3 {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-  .dialog-close {
-    width: 34px;
-    height: 34px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--ink-muted);
-    font-size: 1.15rem;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
-  .dialog-close:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .dialog-input {
-    width: 100%;
-    padding: 11px 14px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 16px;
-    outline: none;
-    margin: 10px 0 18px;
-  }
-  .dialog-input:focus { border-color: var(--accent); }
-
-  .manual-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 14px 0 20px;
-  }
-  .manual-row {
-    display: grid;
-    grid-template-columns: 1.2fr repeat(4, 1fr);
-    gap: 8px;
-    align-items: center;
-  }
-  .manual-row-label {
-    font-family: var(--sans);
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-    font-weight: 600;
-  }
-  .pick-btn {
-    padding: 9px 0;
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.12s;
-  }
-  .pick-btn:hover:not(.selected) {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .pick-btn.selected {
-    background: var(--lapis-mid);
-    border-color: var(--lapis-mid);
-    color: var(--gold-bright);
-  }
-
-  .mantra-sanskrit {
-    font-family: var(--serif-latn);
-    font-style: italic;
-    font-size: 1.06rem;
-    line-height: 1.75;
-    padding: 12px 16px;
-    background: var(--surface-2);
-    border-left: 3px solid var(--gold-ink);
-    margin-bottom: 14px;
-  }
-  .mantra-trans {
-    font-size: 0.94rem;
-    color: var(--ink-muted);
-    line-height: 1.8;
-  }
-
+  /* History */
   .history-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 48dvh;
-    overflow-y: auto;
-    margin-bottom: 14px;
   }
   .history-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 14px;
     background: var(--surface-2);
-    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 0.88rem;
     cursor: pointer;
-    text-align: left;
-    width: 100%;
-    font-family: var(--sans);
-    font-size: 0.86rem;
-    color: inherit;
+    border: 1px solid transparent;
+    transition: border-color 0.14s, background-color 0.14s;
   }
-  .history-item:hover { border-color: var(--accent); }
+  .history-item:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
 
   footer {
-    width: min(92%, 1140px);
-    margin: 0 auto;
-    padding: 24px 0 42px;
-    border-top: 1px solid var(--border);
-    font-family: var(--sans);
-    font-size: 0.8rem;
-    color: var(--ink-muted);
-    line-height: 1.8;
     text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    line-height: 1.75;
   }
+  footer a { color: var(--accent); text-decoration: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .disc-halo, .pothi-folio { animation: none !important; }
+    .die-svg-wrap.rolling svg,
+    .die-svg-wrap.landed,
+    .result-card {
+      animation: none !important;
+    }
     * { transition: none !important; }
   }
 </style>
@@ -993,191 +780,137 @@
     <div class="topbar-inner">
       <a class="back-link" id="backLink" href="../">← Buddhist Logic Wiki へ戻る</a>
       <div class="topbar-actions">
-        <button class="btn-top" id="langToggle" type="button">中文</button>
-        <button class="btn-top" id="themeToggle" type="button">ダークモード</button>
+        <button class="btn-ghost" id="langToggle" type="button">中文</button>
+        <button class="btn-ghost" id="themeToggle" type="button">ダークモード</button>
       </div>
     </div>
   </nav>
 
-  <!-- HERO CASTING STAGE -->
-  <section class="casting-stage" id="castingStage">
-    <div class="stage-bg-pattern" aria-hidden="true"></div>
-    <div class="stage-shell">
-      <div class="stage-copy">
-        <div class="stage-eyebrow">Bower Manuscript · Parts IV &amp; V</div>
-        <h1 class="stage-title" id="heroTitle">古代インド四面骰占卜</h1>
-        <p class="stage-iast" lang="sa-Latn">Pāśakakevalī</p>
-        <p class="stage-lead" id="heroSubtitle">
-          5–6世紀クチャ出土《バウアー写本》Hoernle (1897) 校訂本・GRETIL サンスクリット電子本に基づく。Part IV 全64卦（写本欠損5箇所を含む）と Part V 現存20卦の平行伝承・徴（<em>abhijñāna</em>）を収録。
-        </p>
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">Bower Manuscript · Parts IV &amp; V (5th–6th c. CE)</div>
+      <h1 id="heroTitle">Pāśakakevalī · 古代インド四面骰占卜</h1>
+      <p class="subtitle" id="heroSubtitle">
+        クチャ出土《バウアー写本》Hoernle (1897) 校訂本および GRETIL サンスクリット電子テキストに厳密に基づき構築。Part IV 全64卦（写本欠損5箇所の注記を含む）ならびに Part V 現存20卦の平行伝承・身体/夢兆の徴（<em>abhijñāna</em>）を収録。
+      </p>
+    </header>
 
-        <div class="stage-actions">
-          <button class="btn-gold" id="rollAllBtn" type="button">三骰一斉投擲</button>
-          <button class="btn-lapis" id="openManualBtn" type="button">実物骰子で入力</button>
-        </div>
-
-        <div class="stage-sub-actions">
-          <button class="link-tool" id="rollStepBtn" type="button">古法順次投擲（第 1 投）</button>
-          <button class="link-tool" id="openMantraBtn" type="button">祝祷詞 (Maṅgala)</button>
-          <button class="link-tool" id="openQuestionBtn" type="button">問いを記す</button>
-          <button class="link-tool" id="openHistoryBtn" type="button">占卜履歴</button>
-        </div>
-
-        <div class="question-badge hidden" id="questionBadge">
-          <span id="questionBadgeText"></span>
-        </div>
-      </div>
-
-      <div class="disc-column">
-        <div class="disc-wrap" id="discWrap">
-          <!-- Geometric Mandala Halo SVG -->
-          <svg class="disc-halo" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-            <circle cx="200" cy="200" r="192" stroke="#d9b672" stroke-width="0.9" stroke-dasharray="3 7"/>
-            <circle cx="200" cy="200" r="178" stroke="#d9b672" stroke-width="0.6" opacity="0.65"/>
-            <circle cx="200" cy="200" r="164" stroke="#d9b672" stroke-width="1.2" stroke-dasharray="18 8 2 8"/>
-            <g stroke="#d9b672" stroke-width="0.8" opacity="0.7">
-              <line x1="200" y1="4" x2="200" y2="26"/>
-              <line x1="200" y1="374" x2="200" y2="396"/>
-              <line x1="4" y1="200" x2="26" y2="200"/>
-              <line x1="374" y1="200" x2="396" y2="200"/>
-              <line x1="61" y1="61" x2="77" y2="77"/>
-              <line x1="323" y1="323" x2="339" y2="339"/>
-              <line x1="339" y1="61" x2="323" y2="77"/>
-              <line x1="77" y1="323" x2="61" y2="339"/>
-            </g>
-          </svg>
-          <button class="disc-plate" id="discPlateBtn" type="button" aria-label="占卜盤をクリックして三骰を投擲">
-            <canvas id="diceCanvas" width="800" height="800"></canvas>
-          </button>
-          <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="効果音の切り替え">
-            <svg class="ico-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-            </svg>
-            <svg class="ico-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
-            </svg>
-          </button>
-        </div>
-        <div class="disc-readout" id="discReadout">PĀŚAKA · 1–4</div>
-      </div>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="roll" id="tabBtnRoll" type="button">骰子占卜</button>
+      <button class="tab-btn" data-tab="manual" id="tabBtnManual" type="button">実物骰子で検索</button>
+      <button class="tab-btn" data-tab="matrix" id="tabBtnMatrix" type="button">全64卦文献検索</button>
     </div>
-  </section>
 
-  <main class="main-content">
-    <!-- POTHI RESULT FOLIO -->
-    <section class="pothi-folio hidden" id="resultCard" aria-live="polite"></section>
-
-    <!-- BORDERLESS 64-ORACLE ATLAS -->
-    <section id="atlas" aria-labelledby="atlasHeading">
-      <div class="atlas-header">
-        <div>
-          <h2 id="atlasHeading">全六十四卦 写本目録</h2>
-          <p id="atlasDesc">3本の四面長条骰による 4³ = 64 通りの順列。各項目をクリックすると上部の貝葉写本シートにサンスクリット原典と占断が開きます。</p>
+    <!-- TAB 1: VIRTUAL ROLL -->
+    <section class="panel" id="tab-roll">
+      <details class="invocation">
+        <summary id="invocationSummary">古法祝祷詞を開く（Part IV Fol. 1v 収録 <em>Maṅgala &amp; Satya-kriyā</em>）</summary>
+        <div class="mantra-text">
+          Namo Nandirudreśvarāya — namo ācāryebhyaḥ namo Īśvarāya — namo Māṇibhadrāya namaḥ sarvadevebhyaḥ Śivāya namaḥ ... prāsakā patantu imasyārthasya kāraṇā hili hili ... yat satyaṃ sarvasiddhānāṃ yat satyaṃ sarvavādīnāṃ tena satyena satyasamayena naṣṭaṃ vinaṣṭaṃ kṣemākṣemaṃ lābhālābhaṃ jayājayaṃ Śivānudarśaya svāhā //
         </div>
-        <div class="atlas-search-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input class="atlas-search" id="searchInput" type="search" placeholder="出目 (4-1-2)・āya名・キーワード検索…">
+        <div class="mantra-zh" id="mantraTrans">
+          南無ナンディルードレーシュヴァラ、南無諸阿闍梨、南無自在天、南無マニバドラおよび一切諸天。願わくはこの問う所の事のために骰子の落ちんことを！一切の成就者（シッダ）と一切の論師の真実語により、その真実と真実の誓約によって、損得・安危・利害・勝敗を、シヴァよ、如実に示し給え。スヴァーハー！
+        </div>
+      </details>
+
+      <div class="question-row">
+        <input class="question-input" id="questionInput" type="text" placeholder="問いたい事項を心中に念じるか入力してください（任意・ブラウザのローカル履歴にのみ保存）…">
+      </div>
+
+      <div class="dice-stage">
+        <div class="die-slot">
+          <div class="die-label" id="dieLabel0">第一投 · 1st Throw</div>
+          <div class="die-svg-wrap" id="dieWrap0"></div>
+          <div class="die-num" id="dieNum0">—</div>
+        </div>
+        <div class="die-slot">
+          <div class="die-label" id="dieLabel1">第二投 · 2nd Throw</div>
+          <div class="die-svg-wrap" id="dieWrap1"></div>
+          <div class="die-num" id="dieNum1">—</div>
+        </div>
+        <div class="die-slot">
+          <div class="die-label" id="dieLabel2">第三投 · 3rd Throw</div>
+          <div class="die-svg-wrap" id="dieWrap2"></div>
+          <div class="die-num" id="dieNum2">—</div>
         </div>
       </div>
 
-      <div class="atlas-toolbar">
-        <div class="atlas-tabs" id="atlasTabs" role="group" aria-label="吉凶フィルタ">
-          <button class="atlas-tab" data-filter="all" aria-pressed="true" type="button">すべて</button>
-          <button class="atlas-tab" data-filter="good" aria-pressed="false" type="button">大吉・吉</button>
-          <button class="atlas-tab" data-filter="warn" aria-pressed="false" type="button">中平・先凶後吉</button>
-          <button class="atlas-tab" data-filter="bad" aria-pressed="false" type="button">凶・大凶</button>
-          <button class="atlas-tab" data-filter="lacuna" aria-pressed="false" type="button">写本欠損 (5)</button>
-          <button class="atlas-tab" data-filter="part5" aria-pressed="false" type="button">Part V 対照 (20)</button>
-        </div>
-        <div class="atlas-count" id="atlasCount">64 / 64</div>
+      <div class="controls">
+        <button class="btn-primary" id="rollAllBtn" type="button">三骰一斉投擲（卦象を生成）</button>
+        <button class="btn-secondary" id="rollStepBtn" type="button">古法順次投擲（第 1 投）</button>
+        <button class="btn-ghost" id="resetBtn" type="button">リセット</button>
       </div>
-
-      <div class="atlas-grid" id="oracleGrid"></div>
     </section>
+
+    <!-- TAB 2: MANUAL LOOKUP -->
+    <section class="panel hidden" id="tab-manual">
+      <p id="manualDesc" style="margin-top:0;color:var(--ink-muted);font-size:0.92rem;">
+        実物の長条木骰（<em>pāśaka</em>）または四面骰を順に3回振り、出た目を順に選択すると対応するサンスクリット原典と占断を参照できます：
+      </p>
+      <div class="manual-grid">
+        <div class="picker-col">
+          <div class="die-label" id="pickLabel0">第一投（百の位）</div>
+          <div class="picker-btns" data-pos="0">
+            <button class="pick-btn" data-val="1" type="button">1</button>
+            <button class="pick-btn" data-val="2" type="button">2</button>
+            <button class="pick-btn" data-val="3" type="button">3</button>
+            <button class="pick-btn" data-val="4" type="button">4</button>
+          </div>
+        </div>
+        <div class="picker-col">
+          <div class="die-label" id="pickLabel1">第二投（十の位）</div>
+          <div class="picker-btns" data-pos="1">
+            <button class="pick-btn" data-val="1" type="button">1</button>
+            <button class="pick-btn" data-val="2" type="button">2</button>
+            <button class="pick-btn" data-val="3" type="button">3</button>
+            <button class="pick-btn" data-val="4" type="button">4</button>
+          </div>
+        </div>
+        <div class="picker-col">
+          <div class="die-label" id="pickLabel2">第三投（一の位）</div>
+          <div class="picker-btns" data-pos="2">
+            <button class="pick-btn" data-val="1" type="button">1</button>
+            <button class="pick-btn" data-val="2" type="button">2</button>
+            <button class="pick-btn" data-val="3" type="button">3</button>
+            <button class="pick-btn" data-val="4" type="button">4</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT CARD -->
+    <section class="panel result-card hidden" id="resultCard"></section>
+
+    <!-- TAB 3: MATRIX BROWSER -->
+    <section class="panel hidden" id="tab-matrix">
+      <div class="filter-bar">
+        <input class="question-input" id="searchInput" type="search" placeholder="出目（例: 4-1-2）、āya 卦名（例: śaktī）、サンスクリット語・日本語キーワードで検索…">
+        <select class="filter-select" id="ratingFilter">
+          <option value="all">すべての吉凶（64 卦）</option>
+          <option value="good">大吉 / 吉</option>
+          <option value="warn">中平 / 雑 / 先凶後吉</option>
+          <option value="bad">凶 / 大凶</option>
+          <option value="lacuna">写本欠損（5 卦）</option>
+          <option value="part5">Part V 対照あり（20 卦）</option>
+        </select>
+      </div>
+      <div class="oracle-grid" id="oracleGrid"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="panel hidden" id="historyPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong id="historyTitle" style="font-size:0.95rem;">最近の占卜履歴（ローカル保存のみ）</strong>
+        <button class="btn-ghost" id="clearHistoryBtn" type="button">履歴を消去</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <footer id="pageFooter">
+      文献底本：A. F. Rudolf Hoernle, <em>The Bower Manuscript</em>, Parts IV &amp; V (Calcutta, 1897); GRETIL IAST edition (Klaus Wille); Bodleian Library MS. Sansk. c. 17 (P).<br>
+      数理機構：3本の四面長条骰の順列組合せ 4³ = 64 卦。ブラウザの <code>crypto.getRandomValues</code> による厳密な一様乱数で生成しています。文献体験および学術研究の参考用です。
+    </footer>
   </main>
-
-  <footer id="pageFooter">
-    文献底本：A. F. Rudolf Hoernle, <em>The Bower Manuscript</em>, Parts IV &amp; V (Calcutta, 1897); GRETIL IAST edition (Klaus Wille); Bodleian Library MS. Sansk. c. 17 (P).<br>
-    数理機構：3本の四面長条骰の順列組合せ 4³ = 64 卦。ブラウザの <code>crypto.getRandomValues</code> による厳密な一様乱数で生成しています。文献体験および学術研究の参考用です。
-  </footer>
-
-  <!-- MODAL: MANUAL DICE PICKER -->
-  <dialog class="pothi-dialog" id="manualDialog">
-    <div class="dialog-head">
-      <h3 id="manualModalTitle">実物骰子で出目を入力</h3>
-      <button class="dialog-close" data-close="manualDialog" type="button" aria-label="閉じる">×</button>
-    </div>
-    <p id="manualDesc" style="margin:0;font-size:0.9rem;color:var(--ink-muted);">
-      実物の長条木骰（<em>pāśaka</em>）または四面骰を順に3回振り、出た目を順に選択してください：
-    </p>
-    <div class="manual-rows">
-      <div class="manual-row" data-pos="0">
-        <span class="manual-row-label" id="pickLabel0">第一投（百位）</span>
-        <button class="pick-btn" data-val="1" type="button">1</button>
-        <button class="pick-btn" data-val="2" type="button">2</button>
-        <button class="pick-btn" data-val="3" type="button">3</button>
-        <button class="pick-btn" data-val="4" type="button">4</button>
-      </div>
-      <div class="manual-row" data-pos="1">
-        <span class="manual-row-label" id="pickLabel1">第二投（十位）</span>
-        <button class="pick-btn" data-val="1" type="button">1</button>
-        <button class="pick-btn" data-val="2" type="button">2</button>
-        <button class="pick-btn" data-val="3" type="button">3</button>
-        <button class="pick-btn" data-val="4" type="button">4</button>
-      </div>
-      <div class="manual-row" data-pos="2">
-        <span class="manual-row-label" id="pickLabel2">第三投（一位）</span>
-        <button class="pick-btn" data-val="1" type="button">1</button>
-        <button class="pick-btn" data-val="2" type="button">2</button>
-        <button class="pick-btn" data-val="3" type="button">3</button>
-        <button class="pick-btn" data-val="4" type="button">4</button>
-      </div>
-    </div>
-    <button class="btn-folio primary" id="manualConfirmBtn" type="button" style="width:100%;">この出目で占断を開く</button>
-  </dialog>
-
-  <!-- MODAL: QUESTION -->
-  <dialog class="pothi-dialog" id="questionDialog">
-    <div class="dialog-head">
-      <h3 id="questionModalTitle">問いを記す（任意）</h3>
-      <button class="dialog-close" data-close="questionDialog" type="button" aria-label="閉じる">×</button>
-    </div>
-    <p id="questionModalDesc" style="margin:0;font-size:0.88rem;color:var(--ink-muted);">
-      心中に念じるか、ここに問いを記してください（お使いのブラウザ内にのみ保存されます）。
-    </p>
-    <input class="dialog-input" id="questionInput" type="text" placeholder="例：遠方の研究資料・旅の吉凶について…">
-    <div style="display:flex;gap:10px;justify-content:flex-end;">
-      <button class="btn-folio" id="questionClearBtn" type="button">消去</button>
-      <button class="btn-folio primary" id="questionSaveBtn" type="button">保存して閉じる</button>
-    </div>
-  </dialog>
-
-  <!-- MODAL: MANTRA -->
-  <dialog class="pothi-dialog" id="mantraDialog">
-    <div class="dialog-head">
-      <h3 id="mantraModalTitle">古法祝祷詞（Maṅgala &amp; Satya-kriyā）</h3>
-      <button class="dialog-close" data-close="mantraDialog" type="button" aria-label="閉じる">×</button>
-    </div>
-    <div class="mantra-sanskrit">
-      Namo Nandirudreśvarāya — namo ācāryebhyaḥ namo Īśvarāya — namo Māṇibhadrāya namaḥ sarvadevebhyaḥ Śivāya namaḥ ... prāsakā patantu imasyārthasya kāraṇā hili hili ... yat satyaṃ sarvasiddhānāṃ yat satyaṃ sarvavādīnāṃ tena satyena satyasamayena naṣṭaṃ vinaṣṭaṃ kṣemākṣemaṃ lābhālābhaṃ jayājayaṃ Śivānudarśaya svāhā //
-    </div>
-    <div class="mantra-trans" id="mantraTrans">
-      南無ナンディルードレーシュヴァラ、南無諸阿闍梨、南無自在天、南無マニバドラおよび一切諸天。願わくはこの問う所の事のために骰子の落ちんことを！一切の成就者（シッダ）と一切の論師の真実語により、その真実と真実の誓約によって、損得・安危・利害・勝敗を、シヴァよ、如実に示し給え。スヴァーハー！
-    </div>
-  </dialog>
-
-  <!-- MODAL: HISTORY -->
-  <dialog class="pothi-dialog" id="historyDialog">
-    <div class="dialog-head">
-      <h3 id="historyTitle">最近の占卜履歴（ローカル保存のみ）</h3>
-      <button class="dialog-close" data-close="historyDialog" type="button" aria-label="閉じる">×</button>
-    </div>
-    <div class="history-list" id="historyList"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span id="historyEmptyMsg" style="font-size:0.86rem;color:var(--ink-muted);"></span>
-      <button class="btn-folio" id="clearHistoryBtn" type="button">履歴を消去</button>
-    </div>
-  </dialog>
 
 <script>
 const DB = {"part4": {"1-1-1": {"code": "1-1-1", "aya": "kālaviddhiḥ", "rating": "凶", "folio": "IV.2r1–2", "iast": "parihīyate te buddhiḥ x x x x ^ _ ^ _ḥ / ārambhaś cintito yas te niṣphala sa bhaviṣyati", "en": "Your intellect/judgment is failing [...]; the undertaking you have in mind will prove fruitless.", "zh": "判断力下滑，心中所谋之事终将徒劳无功，不宜强行启动。", "lacuna": false}, "1-1-2": {"code": "1-1-2", "aya": "prathamā kharī", "rating": "大吉", "folio": "IV.5v5", "iast": "atikrāntā parikleśā duḥkhaṃ caiva samānataḥ / śubhāśubhād vipramukto 'si lābhas te samupasthita", "en": "Your troubles and sorrows have entirely passed away; you are freed from misfortune, and gain is now at hand.", "zh": "困厄与痛苦已尽数过去，厄运解除，收获就在眼前。（注：Part IV 写本至此中断。）", "lacuna": false}, "1-1-3": {"code": "1-1-3", "aya": "tṛtīyaś cuñcuṇaḥ", "rating": "凶", "folio": "IV.5v2–3", "iast": "vipramuktas tvam arthebhyo mitraiś ca suhṛd eva ca / utthānaṃ cintayānasya udvigna iva dṛśyate", "en": "You are deprived of wealth, friends, and well-wishers; though thinking of rising up/exertion, you appear distressed and anxious.", "zh": "财物与亲友皆有疏离之象，虽想奋起却心神焦虑，宜稳守待时。", "lacuna": false}, "1-1-4": {"code": "1-1-4", "aya": "prathamakarṇaḥ", "rating": "大吉", "folio": "IV.4r5–6", "iast": "saṃpūjya sarvakarmāṇi saubhāgyanirupadravaṃ / rājalambhas tu lapsyase na cirād iha bhaviṣyati", "en": "Honoring all rites, with good fortune and free from calamity, you will soon obtain royal/official favor or gain here.", "zh": "诸事顺遂无灾，不久便能获得上位者（官府/权威机构）的赏识或厚利。", "lacuna": false}, "1-2-1": {"code": "1-2-1", "aya": "[dvitīyā kharī — 写本残缺]", "rating": "写本残缺", "folio": "写本残缺", "iast": "[写本 Fol. 5v 末尾残缺，原件在 112 处中断]", "en": "", "zh": "依古法重掷，或转查传世 Garga 本 *Pāśakakevalī* 补齐。", "lacuna": true}, "1-2-2": {"code": "1-2-2", "aya": "dvitīyā paṃcī", "rating": "大凶", "folio": "IV.5v3–4", "iast": "diśaḥ sarvā samākrāntā kāladharmaṃ kuruṣva tī / sukhaṃ te na kāryaṃ te tena teṣu kadācana :", "en": "All directions are beset/blocked; prepare for fate (or act according to the times); there is neither happiness nor success in your undertaking.", "zh": "四方受阻，时运不济，所谋之事既无安乐亦难成就，切忌冒进。", "lacuna": false}, "1-2-3": {"code": "1-2-3", "aya": "ṣaṣṭī dundubhī", "rating": "先凶后吉（待时）", "folio": "IV.3v3", "iast": "paribhramati buddhis te sthānaṃ caiva calācalaṃ / māsamātram udīkṣasva tataḥ sukham avāpsyasi", "en": "Your mind wanders in confusion and your position is unstable; wait for just one month, and thereafter you will attain happiness.", "zh": "眼下心神不定、处境动摇，但只需耐心静候一个月，随后便会转危为安、得享安乐。", "lacuna": false}, "1-2-4": {"code": "1-2-4", "aya": "[ṣaṣṭhā bhadrā — 写本漏抄]", "rating": "写本残缺", "folio": "写本残缺", "iast": "[写本 Fol. 3r2 处抄手遗漏，未录此卦]", "en": "", "zh": "重掷一次，或参照 *bhadrā* 类总体吉象结合自身情境研判。", "lacuna": true}, "1-3-1": {"code": "1-3-1", "aya": "dvitīyaś cuñcuṇaḥ", "rating": "大吉", "folio": "IV.5v1–2", "iast": "arthasiddhir dvayaṃ caiva kulasthānaṃ tathaiva ca / prāpsyase sarvakāmāṃś ca marutasya vaco yathā", "en": "Double attainment of wealth/purpose, family standing, and fulfillment of all desires will be yours—as the word of the Maruts declares.", "zh": "名利双收，家业稳固，心愿皆可圆满达成。", "lacuna": false}, "1-3-2": {"code": "1-3-2", "aya": "tṛtīyā dundubhī", "rating": "吉", "folio": "IV.3v1", "iast": "paritoṣaḥ śarīrasya dṛśyate tava sāmpratam* / devatānāṃ ca pūjāyāḥ nivṛttir upalabhyate", "en": "Bodily contentment/satisfaction is seen for you at present; through worship of the deities, peace/relief is attained.", "zh": "身心安泰舒畅，若能诚心敬奉神明（或守持仪轨），可得清净安宁。", "lacuna": false}, "1-3-3": {"code": "1-3-3", "aya": "tṛtīyaḥ kaṇatantraḥ", "rating": "先抑后扬（警示）", "folio": "IV.5r6", "iast": "mithyā vadasi yat kiṃci mitrāṃ dviṣasi nityadā / devatānāṃ prasādād vā tiṣṭha tava śreyo bhaviṣyati", "en": "You speak somewhat falsely and constantly harbor hostility toward friends; yet by the grace of the deities, stand firm and welfare will come to you.", "zh": "近期恐有言辞失信或与友人龃龉之弊，须反省修口；若能安分守己、仰赖神佑，终会转好。", "lacuna": false}, "1-3-4": {"code": "1-3-4", "aya": "dvitīyā śaktī", "rating": "吉", "folio": "IV.3r2–3", "iast": "samāgamaṃ cintayase tac ca śīghraṃ sameṣyati / aśmīnai x kṛtā lekhā neṣyā na bhaviṣyati", "en": "You are thinking of a reunion/meeting, and it will swiftly come to pass; what is inscribed [like lines on stone?] will not fail/be undone.", "zh": "心中期盼的会面或合作很快就会实现，契约/承诺稳固不移。", "lacuna": false}, "1-4-1": {"code": "1-4-1", "aya": "dvitīyaḥ karṇaḥ", "rating": "凶（末句残缺）", "folio": "IV.4r6–7, 5r1", "iast": "aiśvaryeṇa paribhraṣṭā samagraś cāpi si ca / x x x x ^ _ _ x x x chx x ^ _ ^ ṣ.", "en": "Fallen from sovereignty/prosperity, and the whole [... damaged text ...].", "zh": "权势或财禄有滑落之虞（后半句写本残损），宜谨慎守成、防范损失。", "lacuna": false}, "1-4-2": {"code": "1-4-2", "aya": "tṛtīyā bhadrā", "rating": "大吉", "folio": "IV.2v5–3r1", "iast": "pariprāpsyasi kanyāṃ vai mitraṃ cānunayiṣyasi / prītisaubhāgyasaṃyuktaṃ dhanaṃ dāsyanti devatāḥ", "en": "You will indeed win a maiden/bride and conciliate a friend; the deities will grant you wealth accompanied by joy and good fortune.", "zh": "姻缘美满，人际和合，且有喜悦与财富临门。", "lacuna": false}, "1-4-3": {"code": "1-4-3", "aya": "paṃcamī śaktī", "rating": "凶", "folio": "IV.3r5", "iast": "na cecchasi sumitratvaṃ sumitre rāmyase sadā / kṛtākṛtāś ca te mitrā śatrutvaṃ yānty akāraṇaṃ", "en": "If you do not cherish true friendship (or though delighting in good friends), both tried and untried friends turn to enmity without cause.", "zh": "人际关系易生无端波折，亲友可能无故反目，须谨防口舌与误会。", "lacuna": false}, "1-4-4": {"code": "1-4-4", "aya": "dvitīyo kūṭaḥ", "rating": "先凶后吉", "folio": "IV.2v2", "iast": "calācalam idaṃ sthānaṃ na sukhaṃ prītivardhanaṃ / vipramokṣasi devebhir gṛhīto 'pi na saṃśayaḥ", "en": "This position/place is unstable and yields neither happiness nor joy; yet even if seized/trapped, you will undoubtedly be released by the gods.", "zh": "当前处境动荡不宁，缺乏乐趣，但即便陷入困境也必定能逢凶化吉、顺利脱身。", "lacuna": false}, "2-1-1": {"code": "2-1-1", "aya": "[tṛtīyā kharī — 写本残缺]", "rating": "写本残缺", "folio": "写本残缺", "iast": "[写本 Fol. 5v 末尾残缺，原件在 112 处中断]", "en": "", "zh": "重掷，或转查传世 *Pāśakakevalī*。", "lacuna": true}, "2-1-2": {"code": "2-1-2", "aya": "tṛtīyā paṃcī", "rating": "吉", "folio": "IV.5v4–5", "iast": "paśubandhāṃs ca yajñāṃ vai vividhān yakṣase tathā / arghyāni ca samṛddhāni dāsyase nātra saṃśayaḥ", "en": "You will perform various sacrifices and rituals, and undoubtedly bestow abundant offerings of honor.", "zh": "家境丰足，有余力举办盛大仪式、广结善缘并施舍助人，主兴旺体面。", "lacuna": false}, "2-1-3": {"code": "2-1-3", "aya": "dvitīyā dundubhī", "rating": "中吉（略带阻力）", "folio": "IV.3r7", "iast": "vimuktas tvaṃ sahāyes tu sumitrai saha vartase / labdhavyāś ca priyā hy arthā viruddhaṃ devatai spṛhā", "en": "Though separated from former companions, you dwell with true friends; desired gains will be obtained, though [watch against] desires opposed to the gods.", "zh": "虽离旧友却得良朋相伴，心仪的利益终将到手，但须克制违背正道的贪念。", "lacuna": false}, "2-1-4": {"code": "2-1-4", "aya": "dvitīyā bhadra", "rating": "吉（需稍候）", "folio": "IV.2v4", "iast": "manasā cintitā cintādipadasya tu kāraṇā / kiṃcit kālam udīkṣasva tato hastam upaiṣyati", "en": "The thought you ponder in your mind regarding a two-footed being [a person]—wait a short while, and then it will come into your hand.", "zh": "你心中牵挂的某人（或某事）暂时未定，稍作等待，不久便会水到渠成、稳稳到手。", "lacuna": false}, "2-2-1": {"code": "2-2-1", "aya": "prathamā pāñcī", "rating": "中平（略忧）", "folio": "IV.5v3", "iast": "calācalam idaṃ sthānaṃ dṛśyate samākulaṃ / na ca nārambhase kāryaṃ duḥkhena ca vimucyase", "en": "This position appears unstable and troubled; you do not [yet] begin the task, yet you will be freed from sorrow.", "zh": "眼下局面纷乱动摇，暂不宜贸然开启新事务，但最终能摆脱忧患。", "lacuna": false}, "2-2-2": {"code": "2-2-2", "aya": "paṭṭabandhaḥ", "rating": "杂（乐极防忧）", "folio": "IV.2r1", "iast": "sarvakāmasamṛddhe 'pi sukhaṃ janir upadravam* / utpanne tataṃ caiva devaṃ śamaya te bhayam*", "en": "Even amid the abundance of all desires, happiness may breed trouble/molestation; when it arises, propitiate the deity to pacify your fear.", "zh": "诸事顺遂富足之时反易暗生风波，切忌乐极生悲；遇变故时以正念与祈祷化解忧惧。", "lacuna": false}, "2-2-3": {"code": "2-2-3", "aya": "dvitīyā [sic, recte tṛtīyā] sajā", "rating": "大吉", "folio": "IV.5r3–4", "iast": "śarīre tava sandeha samatīto durāsadaḥ / devatānāṃ prasādena prāguṇyaṃ tava kevalam*", "en": "The perilous danger/doubt concerning your body has passed away; by the grace of the deities, only excellence and well-being remain for you.", "zh": "身体或处境的险关已经安然度过，此后唯余顺遂康泰。", "lacuna": false}, "2-2-4": {"code": "2-2-4", "aya": "tṛtīyā preṣyā", "rating": "大吉", "folio": "IV.4r2–3", "iast": "yat tvayā cintitā vācā tadarthasya tu kāraṇā / bhaviṣyaty arthalambhas te 'cireṇa nātra saṃśayaḥ", "en": "Regarding the matter you have thought of and spoken about, you will undoubtedly obtain wealth/success in no long time.", "zh": "你心中筹划并言及的事务，不久必有实实在在的收益，毋庸置疑。", "lacuna": false}, "2-3-1": {"code": "2-3-1", "aya": "caturthī dundubhī", "rating": "先凶后吉", "folio": "IV.3v1–2", "iast": "asti te kalahaṃ ghoraṃ śatrubhis saha dṛśyate / na tatra lapsyase kleśaṃ pratyarthiṃ ca vijeṣyasi", "en": "A fierce quarrel/dispute with enemies is seen for you; yet you will suffer no harm therein and will defeat your adversary.", "zh": "虽将面临一场激烈的争执或竞争，但你不会受损，最终能够战胜对手。", "lacuna": false}, "2-3-2": {"code": "2-3-2", "aya": "dvitīyā sajā", "rating": "先凶后吉", "folio": "IV.5r3", "iast": "na ca jānīṣe kāryāṇi paścāt tapena yujyase / bhaviṣyati ca te lābhasumukhas tava devatā", "en": "You do not know how to handle your affairs and will suffer regret afterward; yet gain will still come to you, as your deity is favorably disposed.", "zh": "行事略有失策，事后难免懊悔；但好在运势底色不差，最终仍有斩获。", "lacuna": false}, "2-3-3": {"code": "2-3-3", "aya": "tṛtīyā viṭī", "rating": "吉", "folio": "IV.4r5", "iast": "dṛśyate te abhiprāyo dvipadasya tu kāraṇā / sameṣyati te tatvena marutasya vaco yathā", "en": "Your intention is seen to concern a two-footed being [a person]; it will truly come to pass, as the word of the Maruts declares.", "zh": "你所问之事关乎某位重要人物，此事必能如愿实现。", "lacuna": false}, "2-3-4": {"code": "2-3-4", "aya": "[ṣaṣṭho bahulaḥ — 写本漏抄]", "rating": "写本残缺", "folio": "写本残缺", "iast": "[写本 Fol. 2v1 处抄手遗漏，仅录五种 bahula]", "en": "", "zh": "重掷一次，或参照 *bahula*（丰盛、多益）类总体吉象研判。", "lacuna": true}, "2-4-1": {"code": "2-4-1", "aya": "caturthā bhadrā", "rating": "吉（末句略残）", "folio": "IV.3r1–2", "iast": "vṛttiś ca nākṣayas sarvo devatebhyo na te bhayam* / yathā kurvasi kurvāṇo x x x x avāpsyasi", "en": "Your livelihood is inexhaustible and you have no fear from the deities; continuing as you are acting, you will obtain [...].", "zh": "生计稳固无虞，亦无神鬼之忧，照当前做法稳步推进必有所得。", "lacuna": false}, "2-4-2": {"code": "2-4-2", "aya": "dvitīyā preṣyā", "rating": "凶", "folio": "IV.4r1–2", "iast": "yas tvayā cintito hy arthaḥ x x x x ^ _ ta hi / na pūrayati tat karmaṃ yasya pṛcchasi kāraṇe", "en": "The object you have in mind [...]; that undertaking about which you inquire will not be fulfilled.", "zh": "你所询问并筹谋之事难以如愿完成，建议及早止损或另作打算。", "lacuna": false}, "2-4-3": {"code": "2-4-3", "aya": "tṛtīyo bahulaḥ", "rating": "大吉", "folio": "IV.2r7", "iast": "bahulaṃ dṛśyate kāryaṃ bahuputratvatāṃ ca te / pratīkṣa śubham ātmānaṃ sarvam eva tad avāpsyasi", "en": "Abundant business/activity and many sons/offspring are seen for you; expect good fortune for yourself, and you will obtain all of it.", "zh": "事业繁茂，人丁兴旺，保持乐观期待，所求诸事皆能圆满收获。", "lacuna": false}, "2-4-4": {"code": "2-4-4", "aya": "dvitīyo vṛṣaḥ", "rating": "大吉", "folio": "IV.3v5", "iast": "samāgamaṃ cintayase dūrastha caiva te priyaḥ / samṛddhaṃ sarvakāmeṣu na cireṇa sameṣyati", "en": "You think of a reunion with a loved one who is far away; prosperous in all desires, they will soon reunite with you.", "zh": "远方的亲友或所期盼之佳音不久便会归来重聚，且诸事富足顺意。", "lacuna": false}, "3-1-1": {"code": "3-1-1", "aya": "prathamaś cuñcuṇaḥ", "rating": "杂（迁徙转机）", "folio": "IV.5v1", "iast": "bhogānāṃ viprayogas te na cireṇaiva dṛśyate / anyaṃ saṃprāpsyase sthānaṃ mā viṣādaṃ kariṣyasi", "en": "Separation from your present enjoyments/possessions is soon seen; yet you will attain another place/position—do not grieve.", "zh": "当前享受的安逸或旧有职位恐将失去，但你会获得新的落脚点与平台，不必沮丧。", "lacuna": false}, "3-1-2": {"code": "3-1-2", "aya": "paṃcamī dundubhī", "rating": "大吉", "folio": "IV.3v2–3", "iast": "uttamo dṛśyate lambhaḥ putrajanmaṃ tathaiva ca / īpsitāṃś caiva kāmāṃ prāpsyase nātra saṃśayaḥ", "en": "Supreme gain is seen, as well as the birth of a son; you will undoubtedly obtain all your desired wishes.", "zh": "大获丰利，喜添新丁（或新成果诞生），心中所愿必将实现。", "lacuna": false}, "3-1-3": {"code": "3-1-3", "aya": "dvitīyaḥ kāṇaḥ tantra", "rating": "大吉", "folio": "IV.5r5–6", "iast": "ārogyaṃ vipulāṃbhaṃ [recte vipulaṃ lābhaṃ] ca prekṣyase nātra saṃśayaḥ / lapsyase sarvathā bhadraṃ bhogāṃś ca vipulāṃ tathā", "en": "Health and abundant gain are undoubtedly in store for you; you will obtain every kind of good fortune and ample enjoyments.", "zh": "身体健康，获利丰厚，各方面皆吉祥如意、享福无穷。", "lacuna": false}, "3-1-4": {"code": "3-1-4", "aya": "caturthā śaktī", "rating": "大吉", "folio": "IV.3r4", "iast": "ekacchattrāṃ mahīṃ kṛtsnāṃ rājā nihatakaṇṭakaḥ / ākramya bhokṣyase śatruṃ gaṇais samuditas sadā", "en": "Like a king who has cleared all thorns and rules the whole earth under one umbrella, you will overcome your enemies and enjoy prosperity surrounded by your followers.", "zh": "如君王扫清障碍、一统大局，能够压倒竞争对手，在团队拥戴下大展宏图。", "lacuna": false}, "3-2-1": {"code": "3-2-1", "aya": "dundubhī", "rating": "大吉（失物复得）", "folio": "IV.3r6–7", "iast": "yat te naṣṭaṃ vinaṣṭaṃ vā corair apahṛtaṃ ca yat* / parahastagataṃ vāpi na cirāt tad avāpsyasi", "en": "Whatever of yours is lost, ruined, stolen by thieves, or passed into another's hands, you will recover it before long.", "zh": "凡有遗失、被盗或落入他人之手的财物与机会，不久皆能失而复得。", "lacuna": false}, "3-2-2": {"code": "3-2-2", "aya": "prathamā sajā", "rating": "先吉后凶", "folio": "IV.5r2", "iast": "vijeṣyasi ṛpūṃ sarvāṃ pratyarthī balavāṃś ca te / lapsyase prathamaṃ sthānaṃ paścāc chokam avāpsyasi", "en": "Though your opponent is strong, you will conquer all foes and gain the foremost place; yet afterward you will experience sorrow.", "zh": "虽能击败强敌、夺得头筹，但胜后反生忧患，切记见好就收、留有余地。", "lacuna": false}, "3-2-3": {"code": "3-2-3", "aya": "dvitīyā viṭī", "rating": "杂（宜变通迁徙）", "folio": "IV.4r4", "iast": "na yujyase phalārthena nirvedena ca yujyase / anyatra tvarito gaccha lapsyase sukham uttamam*", "en": "You will not be united with your desired fruit here, only with dejection; go quickly elsewhere, and you will obtain supreme happiness.", "zh": "此地此事难有回报，徒增倦怠；果断转向他处或更换赛道，方能得享大乐。", "lacuna": false}, "3-2-4": {"code": "3-2-4", "aya": "bahulaḥ", "rating": "大吉", "folio": "IV.2r5–6", "iast": "dīrgham āyur mahān arthaḥ prāpsyase nāyam uttama / dhanadhānyaṃ karitraṃ ca bhogān avi ca prāpsyasi", "en": "You will attain long life and great wealth—this throw is supreme; you will gain money, grain, possessions, and enjoyments.", "zh": "上上之卦，主长寿、巨利、衣食丰饶，诸般享受皆至。", "lacuna": false}, "3-3-1": {"code": "3-3-1", "aya": "prathamaḥ kāṇa", "rating": "大吉", "folio": "IV.5r4–5", "iast": "prāguṇaṃ te śarīrasya lābhaś cārthaś ca prāptaye / upasthitaṃ ca te kalyāṇaṃ marutasya vaco yathā", "en": "Well-being of your body, gain, and acquisition of wealth are at hand; good fortune awaits you, as the word of the Maruts declares.", "zh": "身强体健，财利双至，吉祥好事已到门前。", "lacuna": false}, "3-3-2": {"code": "3-3-2", "aya": "prathamā viṭī", "rating": "大吉", "folio": "IV.4r3", "iast": "sātatvaṃ tvaṃ nirāyāsaḥ karmaṇyaś cāpi jīvite / na tvaṃ prāpsyase duḥkhaṃ pratyarthibhiś ca vijeṣyati", "en": "You will live constantly free from fatigue and capable in action; you will not suffer sorrow and will prevail over adversaries.", "zh": "精力充沛、干练自如，既无劳苦忧患，又能克敌制胜。", "lacuna": false}, "3-3-3": {"code": "3-3-3", "aya": "navikkī", "rating": "大吉（末句略残）", "folio": "IV.1v6–2r1", "iast": "na te śoko na vāyāso nīcoccaṃ na ca te bhayaḥ / x x x x ^ _ _ x x x x x ^ prāpsasi", "en": "You have neither sorrow nor fatigue, nor any fear of high or low; [...] you will obtain.", "zh": "无忧无劳，无惧上下起伏，所求终有所获。", "lacuna": false}, "3-3-4": {"code": "3-3-4", "aya": "dvitīyā mālī", "rating": "吉（戒急躁）", "folio": "IV.2r4–5", "iast": "ayaṃ sapuṇyo labhase hy ānandaḥ prītivardhanaḥ / atvarāt sumahān artho tvarito vai na lapsyasi", "en": "This is a meritorious throw: you will gain joy that increases delight; without haste comes very great profit, whereas if you hurry you will not obtain it.", "zh": "大有福德之卦，喜乐增长；但**切忌急躁**——缓行可得大利，心急反致失手。", "lacuna": false}, "3-4-1": {"code": "3-4-1", "aya": "śaktī", "rating": "大吉", "folio": "IV.3r2", "iast": "parigrahaṃ cintayase tac ca śīghram avāpsyasi / arthakāmapradatāraṃ bāndhavaṃ prītidarśanaṃ", "en": "You are thinking of acquiring a possession/partner, and you will swiftly obtain it—along with a beloved relative/ally who brings wealth and fulfillment.", "zh": "心中谋求的收获或伴侣很快便会到手，且有贵人亲友相助、见之欣喜。", "lacuna": false}, "3-4-2": {"code": "3-4-2", "aya": "paṃcamo bahulaḥ", "rating": "中平（略带思虑）", "folio": "IV.2v1", "iast": "snehāgamasya te cintā saṃsiddheś ca parā tava / anyonyābhihatā prīti kim āgamiṣyati gamyatā", "en": "Your mind is occupied with the arrival of affection/a loved one and great success; [though] mutual affection is troubled/clashing—what will come, let it come (or proceed).", "zh": "你正牵挂感情/亲友归来与事业成败，双方情感或合作略有摩擦，宜顺其自然、理性沟通。", "lacuna": false}, "3-4-3": {"code": "3-4-3", "aya": "mālī", "rating": "大吉", "folio": "IV.2r4", "iast": "sarvārthasiddhisaṃpadakāmabhogaḥ samānvitaḥ / acireṇaiva kālena bhaviṣyati sa nityataḥ", "en": "Endowed with success in all aims, prosperity, and fulfillment of desires, this will soon become yours permanently.", "zh": "万事遂意，富足安乐，不久之后便能长期稳固地享有成果。", "lacuna": false}, "3-4-4": {"code": "3-4-4", "aya": "tṛtīyaśāpaṭaḥ", "rating": "中吉（事虽不成身无恙）", "folio": "IV.2r3–4", "iast": "samāgamaṃ cintayase kalyāṇī na ca yucyate / na te śarīrasantāpo bhogāṃ caivopalapsyasi", "en": "You think of a union/meeting, but it is not auspiciously joined; yet you will suffer no bodily distress and will still obtain enjoyments.", "zh": "心中期盼的某次会合或合作未必能成，但自身安然无恙，且仍能从别处获得收益与享受。", "lacuna": false}, "4-1-1": {"code": "4-1-1", "aya": "dvitīyaḥ [sic, recte tṛtīyaḥ] karṇaḥ", "rating": "中平（奔波小成）", "folio": "IV.5r1–2", "iast": "adhvānaṃ gamanaṃ cintā duḥkhena ca samāgamaḥ / sāvaśeṣeṇa karyeṇa pratyeṣyasi na saṃśayaḥ", "en": "You are thinking of a journey and encounter trouble; you will undoubtedly return with your business only partially completed.", "zh": "此行或此事颇多辛劳波折，最终虽能平安折返，但任务只完成了一部分，留有尾声。", "lacuna": false}, "4-1-2": {"code": "4-1-2", "aya": "[pañcamā bhadrā — 仅存数字，卦辞缺失]", "rating": "写本残缺", "folio": "IV.3r2", "iast": "// 412 //", "en": "", "zh": "重掷，或改查下文 **Part V 的 `412` 条目**（Part V 现存完整 `412` 卦辞！）。", "lacuna": true}, "4-1-3": {"code": "4-1-3", "aya": "tṛtīyā śaktī", "rating": "大吉", "folio": "IV.3r3–4", "iast": "upasthita viśiṣṭas te tathā lābhaś ca dṛśyate / kuṭuṃbe cātulavṛddhir bhaviṣyati na saṃśayā", "en": "Distinguished gain is clearly at hand for you, and incomparable growth/prosperity will undoubtedly come to your household.", "zh": "非凡的收获就在眼前，家族与团队必将迎来显著兴旺。", "lacuna": false}, "4-1-4": {"code": "4-1-4", "aya": "kūṭaḥ", "rating": "杂（官非防损，守法得果）", "folio": "IV.2v1–2", "iast": "rājato vigraho 'stīti dharmasyātiparikṣaya / labdhaṃ caiva phalaṃ tasmā dharmam eva cariṣyasi", "en": "There is conflict from the king/authorities and severe decline of dharma; yet a fruit is obtained—therefore practice dharma alone.", "zh": "恐有与官方/权威的冲突或秩序失衡之象，唯有严守正道与规矩，方能保住成果。", "lacuna": false}, "4-2-1": {"code": "4-2-1", "aya": "bhadra", "rating": "大吉", "folio": "IV.2v3", "iast": "parikṣīṇā hy anarthās te muktās te sarvakilviṣā / vijeṣyasi ṛpūṃ sarvāṃ lābhas te samupasthitaḥ", "en": "Your misfortunes have wasted away and all your faults/sins are cleared; you will conquer all foes and gain is at hand.", "zh": "霉运与过失一扫而空，诸敌皆伏，丰厚回报已然临门。", "lacuna": false}, "4-2-2": {"code": "4-2-2", "aya": "prathamā preṣyā", "rating": "凶", "folio": "IV.4r1", "iast": "x x x x ^ savā vā vidyāṃ vā yadi yācase / gṛhaiva niratas tiṣṭha sarvaṃ hi tava niṣphalaṃ", "en": "Whether you seek [...] or knowledge/learning, stay content at home, for all your efforts [abroad/now] will be fruitless.", "zh": "无论外出求利还是求学皆恐徒劳无功，不如安心留守家中、韬光养晦。", "lacuna": false}, "4-2-3": {"code": "4-2-3", "aya": "caturtho bahulaḥ", "rating": "大吉", "folio": "IV.2r7–2v1", "iast": "bahulo vijayas tubhyaṃ tuṣṭā mitragaṇāś ca te / spṛhesati paras tubhyaṃ ṇa parā spṛhayiṣyasi", "en": "Abundant victory is yours and your circle of friends is pleased; others will envy you, while you will have no need to envy others.", "zh": "大获全胜，亲友欢欣，旁人羡慕你而你无需仰人鼻息。", "lacuna": false}, "4-2-4": {"code": "4-2-4", "aya": "tṛtīyo vṛṣaḥ", "rating": "先凶后吉", "folio": "IV.3v6", "iast": "bandhanaṃ prāpsyase ghoraṃ puna sthānaṃ ca prāpsyasi / bhaviṣyati phalaṃ caiva nirvṛttiś ca bhaviṣyati", "en": "You will suffer severe bondage/restraint, yet you will regain your position; fruit and final relief/satisfaction will come.", "zh": "虽会遭遇严峻的束缚或受制于人之境，但终能恢复原位、修成正果并得解脱。", "lacuna": false}, "4-3-1": {"code": "4-3-1", "aya": "ṣaṣṭī śaktī", "rating": "大吉", "folio": "IV.3r6", "iast": "samāgamaṃ cintayase sarvathā sa sameṣyati / kāle prāpyase so 'rthaḥ anirvedaṃ tathaiva ca", "en": "The reunion/meeting you contemplate will by all means come about; in due time you will obtain that goal without dejection.", "zh": "所期盼的会合必能成就，时机一到目标自然水到渠成，保持信心即可。", "lacuna": false}, "4-3-2": {"code": "4-3-2", "aya": "dvitīyo bahulaḥ", "rating": "大吉", "folio": "IV.2r6", "iast": "dṛśyate āgamo yatra tvayā supariniścitaḥ / ātmānaṃ caivārthaṃ ca tato gṛhy āgamiṣyasi", "en": "Where you have firmly resolved upon an income/return, it is clearly seen; taking both yourself safely and your wealth, you will return.", "zh": "你已看准的收益来源十分可靠，此行能够人财两全、满载而归。", "lacuna": false}, "4-3-3": {"code": "4-3-3", "aya": "tṛtīyā mālī", "rating": "大吉", "folio": "IV.2r5", "iast": "ayaṃ tvayā mahān arthaś cintito 'rthas tata uttamaḥ / pravāsaṃ kṣemagamanaṃ bāndhavaiś ca samāgamaḥ", "en": "This great object you have contemplated will yield an even better outcome; safe travel abroad and joyful reunion with kinsmen.", "zh": "结果将比你预想的还要好；远行一路平安，且能与亲友欢聚。", "lacuna": false}, "4-3-4": {"code": "4-3-4", "aya": "dvitīyaśāpaṭa", "rating": "凶", "folio": "IV.2r3", "iast": "āyāso dṛśyate ghoro yebhyaś ca tava vigrahaḥ / niṣphalaṃ dṛśyate kāryaṃ pṛcchase yasya kāraṇa", "en": "Severe fatigue and strife with adversaries are seen for you; the matter about which you inquire appears fruitless.", "zh": "劳心费力且易起争端，你所问之事目前看来难有结果，宜暂缓或放弃。", "lacuna": false}, "4-4-1": {"code": "4-4-1", "aya": "tṛtīyaḥ kūṭaḥ", "rating": "大吉", "folio": "IV.2v2–3", "iast": "asti kṣemaṃ bhayaṃ nāsti vijayo 'py atra dṛśyate / bhokṣyase kāmacāṃgāś ca kutaścin nāsti te bhayam*", "en": "There is safety and no fear; victory too is seen here; you will enjoy all desired pleasures and have nothing to fear from any quarter.", "zh": "平安无惧，胜券在握，可尽享称心如意之乐，四方皆无隐患。", "lacuna": false}, "4-4-2": {"code": "4-4-2", "aya": "prathamo vṛṣaḥ", "rating": "吉（布施增福）", "folio": "IV.3v4", "iast": "yat tavāsti gṛhe kiṃci gāvo dhānyaṃ dhanaṃ tathā / visṛjyas tvaṃ dvijātibhyaḥ vṛddhis te samupasthitā", "en": "Whatever you possess at home—cattle, grain, or wealth—by bestowing gifts upon the twice-born (worthy recipients), prosperity is at hand for you.", "zh": "家底殷实，若能慷慨布施或回馈师长贤者，福泽与财富将进一步增长。", "lacuna": false}, "4-4-3": {"code": "4-4-3", "aya": "śāpaṭaḥ", "rating": "中吉", "folio": "IV.2r2", "iast": "vyādhibhir mokṣyase kṣipraṃ sukhaṃ vā prāpsyase tathā / nāty uccaṃ nātinīcaṃ ca phalam āsādayiṣyasi", "en": "You will quickly be freed from ailments and attain comfort; you will obtain a result neither exceedingly high nor excessively low.", "zh": "病痛或困扰很快消除，得享安稳；最终成果不卑不亢、平稳适中。", "lacuna": false}, "4-4-4": {"code": "4-4-4", "aya": "[首卦，无 āya 名]", "rating": "上上大吉", "folio": "IV.1v5–6", "iast": "namaḥ puruṣasiṃghasya prasannas te janārdanaḥ / nihatā śatravas sarve yad īpsase kam*", "en": "Salutation! Janārdana (Viṣṇu) is well-pleased with you, lion among men; all your enemies are vanquished, and whatever you desire shall be accomplished.", "zh": "至尊上上卦！神明垂护，一切障碍与对手皆除，所愿必成。", "lacuna": false}}, "part5": {"4-4-1": {"code": "4-4-1", "folio": "V.2r1–4", "summary": "【凶】亲属离散、苦恼重重，谋事无成，困顿五年，宜另谋他途", "abhijnana": "`pṛṣṭhānte tilakas tava`（你背部末端有一颗黑痣）"}, "1-4-4": {"code": "1-4-4", "folio": "V.2r4–6", "summary": "【大吉】诸事绵延得财；本尊为 *Mahādeva Maheśvara*，当礼赞守夜", "abhijnana": "`savraṇas te ...`（身有疤痕；梦中大争论）"}, "4-1-4": {"code": "4-1-4", "folio": "V.2v1–4", "summary": "【先抑后扬】因轻慢父母亲友及大自在天而失财，若虔敬可得心安", "abhijnana": "（无独立验征）"}, "3-3-4": {"code": "3-3-4", "folio": "V.2v4–6", "summary": "【大吉】交涉和悦、亲友团聚，六个月后必得大财，无障成就", "abhijnana": "`savraṇas te śiro 'rgalam`（头部/额际有疤痕）"}, "4-3-3": {"code": "4-3-3", "folio": "V.3r1–3", "summary": "【杂】罪业渐消但心生忧虑；十八年内（或第十八年）得财", "abhijnana": "（无独立验征）"}, "2-4-3": {"code": "2-4-3", "folio": "V.3r3–5", "summary": "【先凶后吉】防盗贼诈欺，当前谋事无利宜改图，长久困顿后终转吉", "abhijnana": "（无独立验征）"}, "3-4-4": {"code": "3-4-4", "folio": "V.3r5–7", "summary": "【大吉】财谷丰盈，忧苦消尽，宜远行他乡，获利而归", "abhijnana": "（无独立验征）"}, "4-4-3": {"code": "4-4-3", "folio": "V.3v1–3", "summary": "【大吉】子弟团聚、诸病痊愈、迅速得财，心想事成", "abhijnana": "`pṛṣṭānte tilakas tava`（背部末端有黑痣）"}, "4-3-4": {"code": "4-3-4", "folio": "V.3v3–5", "summary": "【大吉】财谷滋养，宜施宜享，所求必得，对手受挫", "abhijnana": "`maithunaṃ sevitaṃ tvayā`（你近期行过房事）"}, "3-4-3": {"code": "3-4-3", "folio": "V.4v1–3", "summary": "【大吉】得财得衣，受族人拥戴，常怀欢喜", "abhijnana": "`... se striyā`（与女性相关之验征，写本略残）"}, "1-4-1": {"code": "1-4-1", "folio": "V.4v3–5", "summary": "【大吉】获利丰厚，吉祥天女临门；宜日日以花鬘供养 *Janārdana*，主长寿富足", "abhijnana": "（无独立验征）"}, "2-2-4": {"code": "2-2-4", "folio": "V.4v5–5r1", "summary": "【先忧后吉】心系妻儿家务，曾遭诽谤苦恼，但所谋终将成真", "abhijnana": "`gudamūle tilakās tava`（臀部/肛门近处有黑痣）"}, "4-2-2": {"code": "4-2-2", "folio": "V.5r1–4", "summary": "【先凶后吉】久困贫寒且与敌共处已三年，但守诚德终将获巨利", "abhijnana": "（无独立验征）"}, "2-4-2": {"code": "2-4-2", "folio": "V.5r4–5v2", "summary": "【中平】虽有吉运临近，但所谋难速成，须防仇敌带来的忧伤", "abhijnana": "`guhye te tilakālakaḥ`（私密处有黑痣）"}, "4-4-2": {"code": "4-4-2", "folio": "V.5v2–4", "summary": "【凶】*vṛṣaḥ* 卦。所思沉重如提空瓶沐浴，徒劳无益，宜另谋他途", "abhijnana": "（无独立验征）"}, "4-2-4": {"code": "4-2-4", "folio": "V.5v4–7", "summary": "【凶】所谋隐秘且无常，切勿轻举妄动，当皈依自在天（*Īśvara*）", "abhijnana": "`svapne badhyasi badhvā vā`（梦中遭人捆缚或与妻相缠，说梦话）"}, "2-4-4": {"code": "2-4-4", "folio": "V.6r1–2", "summary": "【大吉】*vṛṣaḥ* 卦。纯善无恶，一切如典籍所示顺利成就", "abhijnana": "`pārśvānte tilakālakaḥ`（胁肋边缘有黑痣）"}, "1-1-4": {"code": "1-1-4", "folio": "V.6r2–5", "summary": "【大吉】家族兴旺，得土地与财利，心想事成", "abhijnana": "`vāmoru savraṇas tava / dakṣiṇe corudeśe tilabinduḥ`（左大腿有疤，右大腿有黑痣）"}, "4-1-1": {"code": "4-1-1", "folio": "V.6r5–6v2", "summary": "【大吉（附旧事）】财利增长、所求速成，不必忧伤（注：提及七年前/后亲属受损）", "abhijnana": "`grīvāyāṃ tilakas tava`（颈部有黑痣）"}, "4-1-2": {"code": "4-1-2", "folio": "V.6v2–6", "summary": "【先凶后吉】曾遭重厄或障碍（*vināyaka*），但罪障已净、七日后得吉（**可补 Part IV 缺失的 `4-1-2`**）", "abhijnana": "（写本至此中断）"}}};
@@ -1189,46 +922,39 @@ const I18N = {
     langToggle: "中文",
     themeDark: "ダークモード",
     themeLight: "ライトモード",
-    heroTitle: "古代インド四面骰占卜",
-    heroSubtitle: "5–6世紀クチャ出土《バウアー写本》Hoernle (1897) 校訂本・GRETIL サンスクリット電子本に基づく。Part IV 全64卦（写本欠損5箇所を含む）と Part V 現存20卦の平行伝承・徴（<em>abhijñāna</em>）を収録。",
-    rollAllBtn: "三骰一斉投擲",
-    openManualBtn: "実物骰子で入力",
-    rollStepBtn: (n) => `古法順次投擲（第 ${n} 投）`,
-    rollStepRestart: "古法順次投擲（第 1 投）",
-    openMantraBtn: "祝祷詞 (Maṅgala)",
-    openQuestionBtn: "問いを記す",
-    openHistoryBtn: "占卜履歴",
-    questionPrefix: "所問：",
-    atlasHeading: "全六十四卦 写本目録",
-    atlasDesc: "3本の四面長条骰による 4³ = 64 通りの順列。各項目をクリックすると上部の貝葉写本シートにサンスクリット原典と占断が開きます。",
-    searchPlaceholder: "出目 (4-1-2)・āya名・キーワード検索…",
-    atlasTabs: {
-      all: "すべて",
-      good: "大吉・吉",
-      warn: "中平・先凶後吉",
-      bad: "凶・大凶",
-      lacuna: "写本欠損 (5)",
-      part5: "Part V 対照 (20)"
-    },
-    manualModalTitle: "実物骰子で出目を入力",
-    manualDesc: "実物の長条木骰（<em>pāśaka</em>）または四面骰を順に3回振り、出た目を順に選択してください：",
-    pickLabels: ["第一投（百位）", "第二投（十位）", "第三投（一位）"],
-    manualConfirmBtn: "この出目で占断を開く",
-    questionModalTitle: "問いを記す（任意）",
-    questionModalDesc: "心中に念じるか、ここに問いを記してください（お使いのブラウザ内にのみ保存されます）。",
-    questionPlaceholder: "例：遠方の研究資料・旅の吉凶について…",
-    questionClearBtn: "消去",
-    questionSaveBtn: "保存して閉じる",
-    mantraModalTitle: "古法祝祷詞（Maṅgala &amp; Satya-kriyā）",
+    heroTitle: "Pāśakakevalī · 古代インド四面骰占卜",
+    heroSubtitle: "クチャ出土《バウアー写本》Hoernle (1897) 校訂本および GRETIL サンスクリット電子テキストに厳密に基づき構築。Part IV 全64卦（写本欠損5箇所の注記を含む）ならびに Part V 現存20卦の平行伝承・身体/夢兆の徴（<em>abhijñāna</em>）を収録。",
+    tabRoll: "骰子占卜",
+    tabManual: "実物骰子で検索",
+    tabMatrix: "全64卦文献検索",
+    invocationSummary: "古法祝祷詞を開く（Part IV Fol. 1v 収録 <em>Maṅgala &amp; Satya-kriyā</em>）",
     mantraTrans: "南無ナンディルードレーシュヴァラ、南無諸阿闍梨、南無自在天、南無マニバドラおよび一切諸天。願わくはこの問う所の事のために骰子の落ちんことを！一切の成就者（シッダ）と一切の論師の真実語により、その真実と真実の誓約によって、損得・安危・利害・勝敗を、シヴァよ、如実に示し給え。スヴァーハー！",
+    questionPlaceholder: "問いたい事項を心中に念じるか入力してください（任意・ブラウザのローカル履歴にのみ保存）…",
+    dieLabels: ["第一投 · 1st Throw", "第二投 · 2nd Throw", "第三投 · 3rd Throw"],
+    pickLabels: ["第一投（百の位）", "第二投（十の位）", "第三投（一の位）"],
+    rollAllBtn: "三骰一斉投擲（卦象を生成）",
+    rollStepBtn: (n) => `古法順次投擲（第 ${n} 投）`,
+    rollStepRestart: "もう一度順次投擲（第 1 投）",
+    resetBtn: "リセット",
+    manualDesc: "実物の長条木骰（<em>pāśaka</em>）または四面骰を順に3回振り、出た目を順に選択すると対応するサンスクリット原典と占断を参照できます：",
+    searchPlaceholder: "出目（例: 4-1-2）、āya 卦名（例: śaktī）、サンスクリット語・日本語キーワードで検索…",
+    filterOptions: {
+      all: "すべての吉凶（64 卦）",
+      good: "大吉 / 吉",
+      warn: "中平 / 雑 / 先凶後吉",
+      bad: "凶 / 大凶",
+      lacuna: "写本欠損（5 卦）",
+      part5: "Part V 対照あり（20 卦）"
+    },
     historyTitle: "最近の占卜履歴（ローカル保存のみ）",
-    historyEmpty: "まだ占卜履歴はありません。",
     clearHistoryBtn: "履歴を消去",
     footerHtml: '文献底本：A. F. Rudolf Hoernle, <em>The Bower Manuscript</em>, Parts IV &amp; V (Calcutta, 1897); GRETIL IAST edition (Klaus Wille); Bodleian Library MS. Sansk. c. 17 (P).<br>数理機構：3本の四面長条骰の順列組合せ 4³ = 64 卦。ブラウザの <code>crypto.getRandomValues</code> による厳密な一様乱数で生成しています。文献体験および学術研究の参考用です。',
-    srcRollAll: "三骰一斉投擲",
+    pipUnit: (v) => `${v} の目`,
+    ariaPip: (v) => v ? `${v} の目` : "未投擲",
+    srcRollAll: "仮想三骰一斉投擲",
     srcRollStep: "古法順次投擲",
-    srcManual: "実物骰子入力",
-    srcMatrix: "写本目録",
+    srcManual: "実物骰子検索",
+    srcMatrix: "文献検索",
     srcHistory: "占卜履歴",
     part5Title: "Part V 平行伝承対照（別系統本・徴付き）",
     abhiPrefix: "徴（<em>abhijñāna</em>）：",
@@ -1254,46 +980,39 @@ const I18N = {
     langToggle: "日本語",
     themeDark: "切换深色",
     themeLight: "切换浅色",
-    heroTitle: "古印度四面骰占卜",
-    heroSubtitle: "严格依据5–6世纪库车出土《鲍尔写本》Hoernle (1897) 校勘本与 GRETIL 梵文电子本构建，覆盖 Part IV 全 64 卦（含 5 处写本残缺标注）及 Part V 现存 20 卦平行本与身体/梦境验征（<em>abhijñāna</em>）。",
-    rollAllBtn: "三骰同掷",
-    openManualBtn: "实体骰查卦",
-    rollStepBtn: (n) => `古法逐次投掷（第 ${n} 掷）`,
-    rollStepRestart: "古法逐次投掷（第 1 掷）",
-    openMantraBtn: "祝祷词 (Maṅgala)",
-    openQuestionBtn: "默念/记事",
-    openHistoryBtn: "占卜记录",
-    questionPrefix: "所问：",
-    atlasHeading: "全六十四卦 写本目录",
-    atlasDesc: "三枚四面长条骰有序组合 4³ = 64 卦。点击任意条目，即可在上方贝叶写本页面展开完整梵文原典与断语。",
-    searchPlaceholder: "检索点数 (4-1-2)、āya 卦名或关键词…",
-    atlasTabs: {
-      all: "全部",
-      good: "大吉 / 吉",
-      warn: "中平 / 先凶后吉",
-      bad: "凶 / 大凶",
-      lacuna: "写本残缺 (5)",
-      part5: "Part V 对照 (20)"
-    },
-    manualModalTitle: "实体骰点数查卦",
-    manualDesc: "使用实体长条木骰（<em>pāśaka</em>）或四面骰依次掷出三次，按顺序点选三掷点数：",
-    pickLabels: ["第一掷（百位）", "第二掷（十位）", "第三掷（个位）"],
-    manualConfirmBtn: "依此点数查阅卦象",
-    questionModalTitle: "记下所问之事（选填）",
-    questionModalDesc: "可在心中默念，或在此记下所问之事（仅保存在本地浏览器中）。",
-    questionPlaceholder: "例如：远方文献、出行或近期谋划之吉凶…",
-    questionClearBtn: "清空",
-    questionSaveBtn: "保存并关闭",
-    mantraModalTitle: "古法祝祷词（Maṅgala &amp; Satya-kriyā）",
+    heroTitle: "Pāśakakevalī · 古印度四面骰占卜",
+    heroSubtitle: "严格依据库车出土《鲍尔写本》Hoernle (1897) 校勘本与 GRETIL 梵文电子本构建，覆盖 Part IV 全 64 卦（含 5 处写本残缺标注）及 Part V 现存 20 卦平行本与身体/梦境验征（<em>abhijñāna</em>）。",
+    tabRoll: "掷骰占卜",
+    tabManual: "实体骰查卦",
+    tabMatrix: "全 64 卦文献检索",
+    invocationSummary: "展开古法祝祷词（Part IV Fol. 1v 实录 <em>Maṅgala &amp; Satya-kriyā</em>）",
     mantraTrans: "敬礼南迪楼陀罗自在天、敬礼诸阿阇梨、敬礼大自在天、敬礼摩尼跋陀罗及一切诸天。愿骰子为此所问之事落下！凭一切成就者与一切论师之真实语，愿湿婆如实显明得失、安危、利害与胜负。娑婆诃！",
+    questionPlaceholder: "默念或输入所问之事（选填，仅保存在本地浏览器记录中）…",
+    dieLabels: ["第一掷 · 1st Throw", "第二掷 · 2nd Throw", "第三掷 · 3rd Throw"],
+    pickLabels: ["第一掷（百位）", "第二掷（十位）", "第三掷（个位）"],
+    rollAllBtn: "三骰同掷（生成卦象）",
+    rollStepBtn: (n) => `古法逐次投掷（第 ${n} 掷）`,
+    rollStepRestart: "重新逐次投掷（第 1 掷）",
+    resetBtn: "重置",
+    manualDesc: "使用实体长条木骰（<em>pāśaka</em>）或四面骰依次掷出三次，按顺序点选三掷点数即可查阅对应梵文原典与断语：",
+    searchPlaceholder: "检索点数（如 4-1-2）、āya 卦名（如 śaktī）、梵文或中文关键词…",
+    filterOptions: {
+      all: "全部吉凶（64 卦）",
+      good: "大吉 / 吉",
+      warn: "中平 / 杂 / 先凶后吉",
+      bad: "凶 / 大凶",
+      lacuna: "写本残缺（5 卦）",
+      part5: "含 Part V 对照（20 卦）"
+    },
     historyTitle: "最近占卜记录（仅存本地）",
-    historyEmpty: "暂无占卜记录。",
     clearHistoryBtn: "清空记录",
     footerHtml: '文献底本：A. F. Rudolf Hoernle, <em>The Bower Manuscript</em>, Parts IV &amp; V (Calcutta, 1897); GRETIL IAST edition (Klaus Wille); Bodleian Library MS. Sansk. c. 17 (P).<br>数理机制：三枚四面长条骰有序组合 4³ = 64 卦，使用浏览器 <code>crypto.getRandomValues</code> 严格均匀随机生成。仅作文献体验与学术研究参考。',
-    srcRollAll: "三骰同掷",
+    pipUnit: (v) => `${v} 点`,
+    ariaPip: (v) => v ? `${v} 点` : "未投掷",
+    srcRollAll: "虚拟三骰同掷",
     srcRollStep: "古法逐次投掷",
     srcManual: "实体骰查卦",
-    srcMatrix: "文献目录",
+    srcMatrix: "文献检索",
     srcHistory: "历史记录",
     part5Title: "Part V 平行本对照（独立版本 · 含验征）",
     abhiPrefix: "验征（<em>abhijñāna</em>）：",
@@ -1467,8 +1186,9 @@ function secureD4() {
   return (buf[0] % 4) + 1;
 }
 
-// Render rounded long wooden pasaka stick die SVG
+// Render crafted wooden pasaka stick die SVG
 function renderPasakaSVG(val) {
+  const uid = Math.random().toString(36).slice(2, 7);
   const pipPositions = {
     1: [105],
     2: [68, 142],
@@ -1477,18 +1197,35 @@ function renderPasakaSVG(val) {
   };
   const xs = pipPositions[val] || [];
   const pips = xs.map(x => `
-    <circle cx="${x}" cy="31" r="8.5" fill="none" stroke="var(--pip)" stroke-width="1.8" opacity="0.85"/>
-    <circle cx="${x}" cy="31" r="3.4" fill="var(--pip)"/>
+    <circle cx="${x}" cy="29" r="8.6" fill="none" stroke="var(--gold)" stroke-width="1.3" opacity="0.9"/>
+    <circle cx="${x}" cy="29" r="6.2" fill="url(#pipGrad-${uid})"/>
+    <circle cx="${x - 1.6}" cy="27.2" r="1.2" fill="rgba(255,248,230,0.45)"/>
   `).join("");
 
-  const emptyMark = !val ? `<text x="105" y="36" text-anchor="middle" fill="var(--ink-muted)" font-size="13" font-family="var(--serif)" opacity="0.65">Pāśaka</text>` : "";
+  const emptyMark = !val ? `<text x="105" y="34" text-anchor="middle" fill="var(--ink-muted)" font-size="14" font-style="italic" font-family="var(--serif-latn)" opacity="0.72">Pāśaka</text>` : "";
 
   return `
   <svg viewBox="0 0 210 64" width="210" height="64" aria-label="${I18N[currentLang].ariaPip(val)}">
-    <rect x="8" y="14" width="194" height="42" rx="11" ry="11" fill="var(--wood-side)" stroke="var(--wood-border)" stroke-width="1.5"/>
-    <rect x="8" y="8" width="194" height="40" rx="11" ry="11" fill="var(--wood-top)" stroke="var(--wood-border)" stroke-width="1.5"/>
-    <path d="M 19 12 H 191" stroke="var(--wood-top-hi)" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-    <path d="M 14 28 Q 105 25 196 29" stroke="var(--wood-side)" stroke-width="0.7" fill="none" opacity="0.22"/>
+    <defs>
+      <linearGradient id="woodTop-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--wood-top-hi)"/>
+        <stop offset="55%" stop-color="var(--wood-top)"/>
+        <stop offset="100%" stop-color="var(--wood-side)" stop-opacity="0.85"/>
+      </linearGradient>
+      <radialGradient id="pipGrad-${uid}" cx="38%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#4d3018"/>
+        <stop offset="60%" stop-color="var(--pip)"/>
+        <stop offset="100%" stop-color="#0e0702"/>
+      </radialGradient>
+    </defs>
+    <rect x="8" y="15" width="194" height="41" rx="8" ry="8" fill="var(--wood-side)" stroke="var(--wood-border)" stroke-width="1.4"/>
+    <rect x="8" y="8" width="194" height="41" rx="8" ry="8" fill="url(#woodTop-${uid})" stroke="var(--wood-border)" stroke-width="1.4"/>
+    <rect x="13" y="12" width="184" height="33" rx="5" ry="5" fill="none" stroke="var(--gold)" stroke-width="0.75" opacity="0.45"/>
+    <path d="M 18 11.5 H 192" stroke="#fff8e8" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+    <rect x="15" y="14" width="10" height="29" rx="2" fill="var(--accent)" opacity="0.82"/>
+    <rect x="185" y="14" width="10" height="29" rx="2" fill="var(--accent)" opacity="0.82"/>
+    <path d="M 20 25 L 23 28.5 L 20 32 L 17 28.5 Z" fill="var(--wood-top-hi)" opacity="0.9"/>
+    <path d="M 190 25 L 193 28.5 L 190 32 L 187 28.5 Z" fill="var(--wood-top-hi)" opacity="0.9"/>
     ${pips}
     ${emptyMark}
   </svg>`;
@@ -1533,231 +1270,14 @@ function badgeClass(rating) {
 let currentThrows = [null, null, null];
 let stepIndex = 0;
 let isRolling = false;
-let manualThrows = [4, 2, 1];
-let currentFilter = "all";
-let soundEnabled = localStorage.getItem("pasakakevali_sound") !== "false";
-let currentQuestion = "";
-
-// =====================================================
-// WEB AUDIO SYNTHESIZED WOODEN DICE SOUND (Zero external files)
-// =====================================================
-let audioCtx = null;
-function playWoodTap(delay = 0, pitch = 1) {
-  if (!soundEnabled) return;
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const t = audioCtx.currentTime + delay;
-
-    // Resonant wood body
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(340 * pitch, t);
-    osc.frequency.exponentialRampToValueAtTime(115 * pitch, t + 0.065);
-    gain.gain.setValueAtTime(0.22, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(t);
-    osc.stop(t + 0.085);
-
-    // Crisp click transient
-    const bufSize = Math.floor(audioCtx.sampleRate * 0.025);
-    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < bufSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
-    }
-    const noise = audioCtx.createBufferSource();
-    noise.buffer = buf;
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.value = 1400 * pitch;
-    filter.Q.value = 2.2;
-    const nGain = audioCtx.createGain();
-    nGain.gain.setValueAtTime(0.18, t);
-    nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
-    noise.connect(filter);
-    filter.connect(nGain);
-    nGain.connect(audioCtx.destination);
-    noise.start(t);
-  } catch {}
-}
-
-// =====================================================
-// 3D-STYLED CANVAS PASAKA STICKS ON LAPIS MANDALA DISC
-// =====================================================
-const canvas = document.getElementById("diceCanvas");
-const ctx = canvas ? canvas.getContext("2d") : null;
-const stickStates = [
-  { angle: -0.055, yOffset: -94, scale: 1, val: 4 },
-  { angle: 0.032,  yOffset: 0,   scale: 1, val: 2 },
-  { angle: -0.028, yOffset: 94,  scale: 1, val: 1 }
-];
-
-function drawSingleStick(c, val, cx, cy, angle, scale) {
-  c.save();
-  c.translate(cx, cy);
-  c.rotate(angle);
-  c.scale(scale, scale);
-
-  const w = 316;
-  const h = 58;
-  const r = 7;
-  const hw = w / 2;
-  const hh = h / 2;
-
-  // Drop shadow on lapis tray
-  c.save();
-  c.shadowColor = "rgba(2, 8, 22, 0.72)";
-  c.shadowBlur = 18;
-  c.shadowOffsetX = 4;
-  c.shadowOffsetY = 12;
-  c.fillStyle = "#5c3f1d";
-  c.beginPath();
-  c.roundRect(-hw, -hh + 6, w, h, r);
-  c.fill();
-  c.restore();
-
-  // Side bevel (3D thickness)
-  const sideGrad = c.createLinearGradient(-hw, 0, hw, 0);
-  sideGrad.addColorStop(0, "#7c572b");
-  sideGrad.addColorStop(0.5, "#a67942");
-  sideGrad.addColorStop(1, "#6f4c23");
-  c.fillStyle = sideGrad;
-  c.beginPath();
-  c.roundRect(-hw, -hh + 7, w, h, r);
-  c.fill();
-
-  // Top face (Ivory / Sandalwood inlaid stick)
-  const topGrad = c.createLinearGradient(0, -hh, 0, hh);
-  topGrad.addColorStop(0, "#fdf2d8");
-  topGrad.addColorStop(0.22, "#f3dfb5");
-  topGrad.addColorStop(0.8, "#dfc088");
-  topGrad.addColorStop(1, "#c8a164");
-  c.fillStyle = topGrad;
-  c.strokeStyle = "#8a6230";
-  c.lineWidth = 1.5;
-  c.beginPath();
-  c.roundRect(-hw, -hh, w, h, r);
-  c.fill();
-  c.stroke();
-
-  // Inner gold border rule
-  c.strokeStyle = "rgba(148, 102, 30, 0.45)";
-  c.lineWidth = 1;
-  c.beginPath();
-  c.roundRect(-hw + 5, -hh + 5, w - 10, h - 10, 4);
-  c.stroke();
-
-  // Lapis lazuli & gold end-cap inlays
-  [-1, 1].forEach(dir => {
-    c.save();
-    const xBase = dir === -1 ? -hw + 7 : hw - 31;
-    const capGrad = c.createLinearGradient(xBase, -hh + 7, xBase + 24, hh - 7);
-    capGrad.addColorStop(0, "#10326a");
-    capGrad.addColorStop(1, "#1e4f99");
-    c.fillStyle = capGrad;
-    c.beginPath();
-    c.roundRect(xBase, -hh + 7, 24, h - 14, 3);
-    c.fill();
-    c.strokeStyle = "#d9b672";
-    c.lineWidth = 1.1;
-    c.stroke();
-
-    // Gold diamond motif inside cap
-    const mx = xBase + 12;
-    c.fillStyle = "#f5da9d";
-    c.beginPath();
-    c.moveTo(mx, -7);
-    c.lineTo(mx + 6, 0);
-    c.lineTo(mx, 7);
-    c.lineTo(mx - 6, 0);
-    c.closePath();
-    c.fill();
-    c.restore();
-  });
-
-  // Engraved pips (1..4) or "Pāśaka" watermark if null
-  if (!val) {
-    c.fillStyle = "rgba(92, 63, 29, 0.55)";
-    c.font = "italic 600 20px 'Cormorant Garamond', Georgia, serif";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillText("Pāśaka", 0, 1);
-  } else {
-    const pipMap = {
-      1: [0],
-      2: [-46, 46],
-      3: [-68, 0, 68],
-      4: [-82, -27, 27, 82]
-    };
-    const xs = pipMap[val] || [];
-    xs.forEach(px => {
-      // Gold outer ring
-      c.beginPath();
-      c.arc(px, 0, 12.5, 0, Math.PI * 2);
-      c.strokeStyle = "#94661e";
-      c.lineWidth = 1.8;
-      c.stroke();
-
-      // Deep carved ink-ebony eye
-      const pipGrad = c.createRadialGradient(px - 2, -2, 1, px, 0, 9.5);
-      pipGrad.addColorStop(0, "#4a2e16");
-      pipGrad.addColorStop(0.55, "#1f1208");
-      pipGrad.addColorStop(1, "#0d0703");
-      c.beginPath();
-      c.arc(px, 0, 9.2, 0, Math.PI * 2);
-      c.fillStyle = pipGrad;
-      c.fill();
-
-      // Tiny specular highlight
-      c.beginPath();
-      c.arc(px - 2.6, -2.6, 1.8, 0, Math.PI * 2);
-      c.fillStyle = "rgba(255, 244, 214, 0.5)";
-      c.fill();
-    });
-  }
-
-  c.restore();
-}
-
-function drawDiceScene() {
-  if (!ctx) return;
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-
-  // Subtle concentric mandala rings on tray surface
-  ctx.save();
-  ctx.translate(w / 2, h / 2);
-  [330, 260, 180].forEach((rad, i) => {
-    ctx.beginPath();
-    ctx.arc(0, 0, rad, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(217, 182, 114, ${0.14 - i * 0.03})`;
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-  });
-  ctx.restore();
-
-  for (let i = 0; i < 3; i++) {
-    const s = stickStates[i];
-    const displayVal = currentThrows[i];
-    drawSingleStick(ctx, displayVal, w / 2, h / 2 + s.yOffset * 1.45, s.angle, s.scale * 1.38);
-  }
-}
+let manualThrows = [null, null, null];
 
 function updateDiceUI() {
-  drawDiceScene();
   const t = I18N[currentLang];
-  const readout = document.getElementById("discReadout");
-  if (currentThrows.some(v => v !== null)) {
-    readout.textContent = currentThrows.map(v => v ?? "·").join("  ·  ");
-  } else {
-    readout.textContent = "PĀŚAKA · 1–4";
+  for (let i = 0; i < 3; i++) {
+    const v = currentThrows[i];
+    document.getElementById("dieWrap" + i).innerHTML = renderPasakaSVG(v);
+    document.getElementById("dieNum" + i).textContent = v ? t.pipUnit(v) : "—";
   }
   const stepBtn = document.getElementById("rollStepBtn");
   stepBtn.textContent = stepIndex < 3 ? t.rollStepBtn(stepIndex + 1) : t.rollStepRestart;
@@ -1774,62 +1294,61 @@ function renderResult(code, sourceKey = "") {
   const sourceLabel = sourceKey && t[sourceKey] ? t[sourceKey] : sourceKey;
 
   const p5Html = p5 ? `
-    <div class="part5-block">
-      <div class="part5-head">
+    <div class="part5-box">
+      <div class="part5-title">
         <span>${t.part5Title}</span>
         <span class="folio-meta">${escapeHtml(p5.folio)}</span>
       </div>
       <div>${renderMd(p5.summary)}</div>
-      <div class="abhi-line"><strong>${t.abhiPrefix}</strong>${renderMd(p5.abhijnana)}</div>
+      <div class="abhi-tag"><strong>${t.abhiPrefix}</strong>${renderMd(p5.abhijnana)}</div>
     </div>
   ` : "";
 
   const lacunaBtn = entry.lacuna ? `
-    <button class="btn-folio primary" id="rerollLacunaBtn" type="button">${t.rerollBtn}</button>
+    <button class="btn-primary" id="rerollLacunaBtn" type="button">${t.rerollBtn}</button>
   ` : "";
 
   card.innerHTML = `
-    <span class="pothi-hole left" aria-hidden="true"></span>
-    <span class="pothi-hole right" aria-hidden="true"></span>
-    <div class="folio-head">
-      <div class="folio-id-group">
-        <span class="folio-code">${escapeHtml(entry.code)}</span>
-        <span class="folio-aya" lang="sa-Latn">${escapeHtml(entry.aya)}</span>
-        <span class="seal-badge ${badgeClass(entry.rawRating)}">${escapeHtml(entry.rating)}</span>
+    <div class="result-head">
+      <div class="result-code-wrap">
+        <span class="result-code">${escapeHtml(entry.code)}</span>
+        <span class="result-aya">${escapeHtml(entry.aya)}</span>
+        <span class="badge ${badgeClass(entry.rawRating)}">${escapeHtml(entry.rating)}</span>
       </div>
       <div class="folio-meta">Bower MS · ${escapeHtml(entry.folio)}${sourceLabel ? " · " + escapeHtml(sourceLabel) : ""}</div>
     </div>
 
-    <div class="folio-body">
-      <div>
-        <div class="field-label">${t.fieldTrans}</div>
-        <div class="trans-text">${renderMd(entry.trans)}</div>
-        ${entry.en ? `<div class="en-text" lang="en"><div class="field-label">${t.fieldEn}</div>${escapeHtml(entry.en)}</div>` : ""}
-      </div>
-      <div>
-        <div class="field-label">${t.fieldIast}</div>
-        <div class="iast-quote" lang="sa-Latn">${escapeHtml(entry.iast)}</div>
-        ${p5Html}
-      </div>
+    <div class="field-block">
+      <div class="field-title">${t.fieldTrans}</div>
+      <div class="zh-box">${renderMd(entry.trans)}</div>
     </div>
 
-    <div class="folio-actions">
+    <div class="field-block">
+      <div class="field-title">${t.fieldIast}</div>
+      <div class="iast-box">${escapeHtml(entry.iast)}</div>
+    </div>
+
+    ${entry.en ? `
+    <div class="field-block">
+      <div class="field-title">${t.fieldEn}</div>
+      <div class="en-box">${escapeHtml(entry.en)}</div>
+    </div>` : ""}
+
+    ${p5Html}
+
+    <div class="result-actions">
       ${lacunaBtn}
-      <button class="btn-folio" id="copyResultBtn" type="button">${t.copyBtn}</button>
+      <button class="btn-secondary" id="copyResultBtn" type="button">${t.copyBtn}</button>
     </div>
   `;
   card.classList.remove("hidden");
 
-  // Highlight active row in 64-oracle atlas
-  document.querySelectorAll(".leaf-row").forEach(row => {
-    row.setAttribute("aria-current", row.dataset.code === code ? "true" : "false");
-  });
-
   const copyBtn = document.getElementById("copyResultBtn");
   copyBtn.onclick = () => {
+    const q = document.getElementById("questionInput").value.trim();
     const lines = [
       t.mdTitle(entry.code, entry.aya, entry.rating),
-      currentQuestion ? t.mdQuestion(currentQuestion) : null,
+      q ? t.mdQuestion(q) : null,
       t.mdFolio(entry.folio),
       t.mdIast(entry.iast),
       entry.en ? t.mdEn(entry.en) : null,
@@ -1849,7 +1368,10 @@ function renderResult(code, sourceKey = "") {
 
   const rerollBtn = document.getElementById("rerollLacunaBtn");
   if (rerollBtn) {
-    rerollBtn.onclick = () => rollAll();
+    rerollBtn.onclick = () => {
+      switchTab("roll");
+      rollAll();
+    };
   }
 }
 
@@ -1870,32 +1392,27 @@ function saveHistory(code, question) {
 }
 function renderHistory() {
   const list = loadHistory();
+  const panel = document.getElementById("historyPanel");
   const wrap = document.getElementById("historyList");
-  const emptyMsg = document.getElementById("historyEmptyMsg");
-  const clearBtn = document.getElementById("clearHistoryBtn");
   if (!list.length) {
-    wrap.innerHTML = "";
-    emptyMsg.textContent = I18N[currentLang].historyEmpty;
-    clearBtn.classList.add("hidden");
+    panel.classList.add("hidden");
     return;
   }
-  emptyMsg.textContent = "";
-  clearBtn.classList.remove("hidden");
+  panel.classList.remove("hidden");
   wrap.innerHTML = list.map(item => {
     const e = getEntryView(item.code);
     return `
-      <button class="history-item" data-code="${escapeHtml(item.code)}" type="button">
+      <div class="history-item" data-code="${escapeHtml(item.code)}">
         <div>
           <strong style="font-family:var(--mono);color:var(--accent);margin-right:8px;">${escapeHtml(item.code)}</strong>
           <span>${e ? escapeHtml(e.rating) : ""}</span>
           ${item.question ? `<span style="color:var(--ink-muted);margin-left:8px;">「${escapeHtml(item.question)}」</span>` : ""}
         </div>
-        <span style="color:var(--ink-muted);font-size:0.78rem;">${escapeHtml(item.time)}</span>
-      </button>`;
+        <span style="color:var(--ink-muted);font-size:0.8rem;">${escapeHtml(item.time)}</span>
+      </div>`;
   }).join("");
   wrap.querySelectorAll(".history-item").forEach(el => {
     el.onclick = () => {
-      document.getElementById("historyDialog").close();
       renderResult(el.dataset.code, "srcHistory");
       document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
@@ -1906,36 +1423,28 @@ function rollAll() {
   if (isRolling) return;
   isRolling = true;
   stepIndex = 3;
-  const wrap = document.getElementById("discWrap");
-  wrap.classList.add("rolling");
-  playWoodTap(0, 1.05);
-  playWoodTap(0.11, 0.94);
-  playWoodTap(0.24, 1.12);
-
+  for (let i = 0; i < 3; i++) document.getElementById("dieWrap" + i).classList.add("rolling");
   let ticks = 0;
   const timer = setInterval(() => {
     currentThrows = [secureD4(), secureD4(), secureD4()];
-    stickStates.forEach((s, i) => {
-      s.angle = (Math.random() - 0.5) * 0.28;
-      s.scale = 0.96 + Math.random() * 0.08;
-    });
     updateDiceUI();
     ticks++;
-    if (ticks >= 11) {
+    if (ticks >= 10) {
       clearInterval(timer);
-      wrap.classList.remove("rolling");
-      stickStates[0].angle = -0.055;
-      stickStates[1].angle = 0.032;
-      stickStates[2].angle = -0.028;
-      stickStates.forEach(s => s.scale = 1);
+      for (let i = 0; i < 3; i++) {
+        const w = document.getElementById("dieWrap" + i);
+        w.classList.remove("rolling");
+        w.classList.remove("landed");
+        void w.offsetWidth;
+        w.classList.add("landed");
+      }
       currentThrows = [secureD4(), secureD4(), secureD4()];
       updateDiceUI();
-      playWoodTap(0, 0.9);
       isRolling = false;
       const code = currentThrows.join("-");
+      const q = document.getElementById("questionInput").value.trim();
       renderResult(code, "srcRollAll");
-      saveHistory(code, currentQuestion);
-      document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      saveHistory(code, q);
     }
   }, 55);
 }
@@ -1949,114 +1458,64 @@ function rollStep() {
   }
   const idx = stepIndex;
   isRolling = true;
-  const wrap = document.getElementById("discWrap");
+  const wrap = document.getElementById("dieWrap" + idx);
   wrap.classList.add("rolling");
-  playWoodTap(0, 1.05);
-
   let ticks = 0;
   const timer = setInterval(() => {
     currentThrows[idx] = secureD4();
-    stickStates[idx].angle = (Math.random() - 0.5) * 0.25;
     updateDiceUI();
     ticks++;
     if (ticks >= 7) {
       clearInterval(timer);
       wrap.classList.remove("rolling");
-      stickStates[idx].angle = idx === 0 ? -0.055 : idx === 1 ? 0.032 : -0.028;
+      wrap.classList.remove("landed");
+      void wrap.offsetWidth;
+      wrap.classList.add("landed");
       currentThrows[idx] = secureD4();
       stepIndex++;
       updateDiceUI();
-      playWoodTap(0, 0.92);
       isRolling = false;
       if (stepIndex === 3) {
         const code = currentThrows.join("-");
+        const q = document.getElementById("questionInput").value.trim();
         renderResult(code, "srcRollStep");
-        saveHistory(code, currentQuestion);
-        document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        saveHistory(code, q);
       }
     }
   }, 55);
 }
 
-// Modals
-function bindDialog(openBtnId, dialogId) {
-  const btn = document.getElementById(openBtnId);
-  const dlg = document.getElementById(dialogId);
-  if (btn && dlg) {
-    btn.onclick = () => dlg.showModal();
-  }
-}
-bindDialog("openManualBtn", "manualDialog");
-bindDialog("openMantraBtn", "mantraDialog");
-bindDialog("openQuestionBtn", "questionDialog");
-bindDialog("openHistoryBtn", "historyDialog");
-
-document.querySelectorAll("[data-close]").forEach(btn => {
-  btn.onclick = () => document.getElementById(btn.dataset.close).close();
-});
-document.querySelectorAll("dialog.pothi-dialog").forEach(dlg => {
-  dlg.addEventListener("click", (e) => {
-    if (e.target === dlg) dlg.close();
-  });
-});
-
-// Manual picker inside modal
-function syncManualPickerUI() {
-  document.querySelectorAll(".manual-row").forEach(row => {
-    const pos = Number(row.dataset.pos);
-    row.querySelectorAll(".pick-btn").forEach(btn => {
-      btn.classList.toggle("selected", Number(btn.dataset.val) === manualThrows[pos]);
-    });
+// Tabs
+function switchTab(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  ["roll", "manual", "matrix"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
   });
 }
-document.querySelectorAll(".manual-row").forEach(row => {
-  const pos = Number(row.dataset.pos);
-  row.querySelectorAll(".pick-btn").forEach(btn => {
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => switchTab(btn.dataset.tab);
+});
+
+// Manual picker
+document.querySelectorAll(".picker-btns").forEach(group => {
+  const pos = Number(group.dataset.pos);
+  group.querySelectorAll(".pick-btn").forEach(btn => {
     btn.onclick = () => {
+      group.querySelectorAll(".pick-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
       manualThrows[pos] = Number(btn.dataset.val);
-      syncManualPickerUI();
+      if (manualThrows.every(v => v !== null)) {
+        const code = manualThrows.join("-");
+        renderResult(code, "srcManual");
+      }
     };
   });
 });
-document.getElementById("manualConfirmBtn").onclick = () => {
-  currentThrows = [...manualThrows];
-  stepIndex = 3;
-  updateDiceUI();
-  playWoodTap(0, 0.95);
-  document.getElementById("manualDialog").close();
-  const code = currentThrows.join("-");
-  renderResult(code, "srcManual");
-  saveHistory(code, currentQuestion);
-  document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
-};
 
-// Question modal
-function syncQuestionBadge() {
-  const badge = document.getElementById("questionBadge");
-  const txt = document.getElementById("questionBadgeText");
-  if (currentQuestion) {
-    txt.textContent = I18N[currentLang].questionPrefix + currentQuestion;
-    badge.classList.remove("hidden");
-  } else {
-    badge.classList.add("hidden");
-  }
-}
-document.getElementById("questionSaveBtn").onclick = () => {
-  currentQuestion = document.getElementById("questionInput").value.trim();
-  syncQuestionBadge();
-  document.getElementById("questionDialog").close();
-};
-document.getElementById("questionClearBtn").onclick = () => {
-  document.getElementById("questionInput").value = "";
-  currentQuestion = "";
-  syncQuestionBadge();
-  document.getElementById("questionDialog").close();
-};
-
-// Borderless 64-Oracle Atlas
+// Matrix browser
 function renderMatrix() {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
-  const f = currentFilter;
+  const f = document.getElementById("ratingFilter").value;
   const grid = document.getElementById("oracleGrid");
   const codes = Object.keys(DB.part4).sort();
 
@@ -2075,69 +1534,44 @@ function renderMatrix() {
     return true;
   });
 
-  document.getElementById("atlasCount").textContent = `${items.length} / 64`;
-
   if (!items.length) {
     grid.innerHTML = `<div class="empty-state">${I18N[currentLang].emptySearch}</div>`;
     return;
   }
 
   grid.innerHTML = items.map(e => `
-    <button class="leaf-row" data-code="${escapeHtml(e.code)}" aria-current="${lastResultCode === e.code ? "true" : "false"}" type="button">
-      <span class="leaf-code">${escapeHtml(e.code.replace(/-/g, "·"))}</span>
-      <div class="leaf-main">
-        <div class="leaf-head">
-          <span class="leaf-aya" lang="sa-Latn">${escapeHtml(e.aya)}</span>
-          ${DB.part5[e.code] ? '<span class="leaf-p5">V</span>' : ''}
-        </div>
-        <div class="leaf-snippet">${escapeHtml(e.rating.replace(/（.*?）/g, ""))} · ${escapeHtml(stripMd(e.trans))}</div>
+    <button class="oracle-tile" data-code="${escapeHtml(e.code)}" type="button">
+      <div class="tile-top">
+        <span class="tile-code">${escapeHtml(e.code)}${DB.part5[e.code] ? '<span class="p5-dot">Part V</span>' : ''}</span>
+        <span class="badge ${badgeClass(e.rawRating)}" style="font-size:0.74rem;padding:2px 8px;">${escapeHtml(e.rating.replace(/（.*?）/g, ""))}</span>
       </div>
+      <div class="tile-aya">${escapeHtml(e.aya)}</div>
+      <div class="tile-zh">${escapeHtml(stripMd(e.trans))}</div>
     </button>
   `).join("");
 
-  grid.querySelectorAll(".leaf-row").forEach(row => {
-    row.onclick = () => {
-      const nums = row.dataset.code.split("-").map(Number);
-      currentThrows = nums;
-      stepIndex = 3;
-      updateDiceUI();
-      renderResult(row.dataset.code, "srcMatrix");
+  grid.querySelectorAll(".oracle-tile").forEach(tile => {
+    tile.onclick = () => {
+      renderResult(tile.dataset.code, "srcMatrix");
       document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
     };
   });
 }
 
-document.querySelectorAll("#atlasTabs .atlas-tab").forEach(tab => {
-  tab.onclick = () => {
-    currentFilter = tab.dataset.filter;
-    document.querySelectorAll("#atlasTabs .atlas-tab").forEach(b => {
-      b.setAttribute("aria-pressed", b === tab ? "true" : "false");
-    });
-    renderMatrix();
-  };
-});
-
 document.getElementById("searchInput").addEventListener("input", renderMatrix);
+document.getElementById("ratingFilter").addEventListener("change", renderMatrix);
 document.getElementById("rollAllBtn").onclick = rollAll;
-document.getElementById("discPlateBtn").onclick = rollAll;
 document.getElementById("rollStepBtn").onclick = rollStep;
+document.getElementById("resetBtn").onclick = () => {
+  currentThrows = [null, null, null];
+  stepIndex = 0;
+  updateDiceUI();
+  document.getElementById("resultCard").classList.add("hidden");
+};
 document.getElementById("clearHistoryBtn").onclick = () => {
   localStorage.removeItem(HIST_KEY);
   renderHistory();
 };
-
-// Sound toggle
-const soundBtn = document.getElementById("soundToggle");
-function syncSoundUI() {
-  soundBtn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-  localStorage.setItem("pasakakevali_sound", soundEnabled ? "true" : "false");
-}
-soundBtn.onclick = () => {
-  soundEnabled = !soundEnabled;
-  syncSoundUI();
-  if (soundEnabled) playWoodTap(0, 1.05);
-};
-syncSoundUI();
 
 // Theme & Language toggle
 const themeBtn = document.getElementById("themeToggle");
@@ -2163,30 +1597,24 @@ function applyLang(lang) {
   langBtn.textContent = t.langToggle;
   document.getElementById("heroTitle").textContent = t.heroTitle;
   document.getElementById("heroSubtitle").innerHTML = t.heroSubtitle;
-  document.getElementById("rollAllBtn").textContent = t.rollAllBtn;
-  document.getElementById("openManualBtn").textContent = t.openManualBtn;
-  document.getElementById("openMantraBtn").textContent = t.openMantraBtn;
-  document.getElementById("openQuestionBtn").textContent = t.openQuestionBtn;
-  document.getElementById("openHistoryBtn").textContent = t.openHistoryBtn;
-  document.getElementById("atlasHeading").textContent = t.atlasHeading;
-  document.getElementById("atlasDesc").textContent = t.atlasDesc;
-  document.getElementById("searchInput").placeholder = t.searchPlaceholder;
-  document.querySelectorAll("#atlasTabs .atlas-tab").forEach(btn => {
-    if (t.atlasTabs[btn.dataset.filter]) btn.textContent = t.atlasTabs[btn.dataset.filter];
-  });
-  document.getElementById("manualModalTitle").textContent = t.manualModalTitle;
-  document.getElementById("manualDesc").innerHTML = t.manualDesc;
+  document.getElementById("tabBtnRoll").textContent = t.tabRoll;
+  document.getElementById("tabBtnManual").textContent = t.tabManual;
+  document.getElementById("tabBtnMatrix").textContent = t.tabMatrix;
+  document.getElementById("invocationSummary").innerHTML = t.invocationSummary;
+  document.getElementById("mantraTrans").textContent = t.mantraTrans;
+  document.getElementById("questionInput").placeholder = t.questionPlaceholder;
   for (let i = 0; i < 3; i++) {
+    document.getElementById("dieLabel" + i).textContent = t.dieLabels[i];
     document.getElementById("pickLabel" + i).textContent = t.pickLabels[i];
   }
-  document.getElementById("manualConfirmBtn").textContent = t.manualConfirmBtn;
-  document.getElementById("questionModalTitle").textContent = t.questionModalTitle;
-  document.getElementById("questionModalDesc").textContent = t.questionModalDesc;
-  document.getElementById("questionInput").placeholder = t.questionPlaceholder;
-  document.getElementById("questionClearBtn").textContent = t.questionClearBtn;
-  document.getElementById("questionSaveBtn").textContent = t.questionSaveBtn;
-  document.getElementById("mantraModalTitle").innerHTML = t.mantraModalTitle;
-  document.getElementById("mantraTrans").textContent = t.mantraTrans;
+  document.getElementById("rollAllBtn").textContent = t.rollAllBtn;
+  document.getElementById("resetBtn").textContent = t.resetBtn;
+  document.getElementById("manualDesc").innerHTML = t.manualDesc;
+  document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+  const sel = document.getElementById("ratingFilter");
+  Array.from(sel.options).forEach(opt => {
+    if (t.filterOptions[opt.value]) opt.textContent = t.filterOptions[opt.value];
+  });
   document.getElementById("historyTitle").textContent = t.historyTitle;
   document.getElementById("clearHistoryBtn").textContent = t.clearHistoryBtn;
   document.getElementById("pageFooter").innerHTML = t.footerHtml;
@@ -2194,8 +1622,6 @@ function applyLang(lang) {
   const curTheme = document.documentElement.getAttribute("data-theme") || "light";
   themeBtn.textContent = curTheme === "dark" ? t.themeLight : t.themeDark;
 
-  syncManualPickerUI();
-  syncQuestionBadge();
   updateDiceUI();
   renderMatrix();
   renderHistory();
